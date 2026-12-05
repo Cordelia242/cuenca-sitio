@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BrandMark from './BrandMark.vue'
+import BrandLogo from './BrandLogo.vue'
 import { appUrl, guideUrl, privacyPolicyUrl, siteRepoUrl } from '../links'
 
 const year = new Date().getFullYear()
@@ -10,8 +10,7 @@ const year = new Date().getFullYear()
     <div class="container wrap">
       <div class="about">
         <div class="brand">
-          <BrandMark />
-          <span class="brand-name">cuenca</span>
+          <BrandLogo />
         </div>
         <p class="motto">Todo tu dinero, en un mismo cauce.</p>
       </div>
@@ -48,14 +47,6 @@ const year = new Date().getFullYear()
   align-items: center;
   gap: 0.55rem;
   color: var(--ink);
-}
-
-.brand-name {
-  font-family: var(--font-ui);
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
 }
 
 .motto {

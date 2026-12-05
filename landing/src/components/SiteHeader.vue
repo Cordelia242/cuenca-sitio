@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onBeforeUnmount, ref, watch } from 'vue'
-import BrandMark from './BrandMark.vue'
+import BrandLogo from './BrandLogo.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import { useActiveSection } from '../composables/useActiveSection'
 import { appUrl, guideUrl } from '../links'
@@ -51,8 +51,7 @@ onBeforeUnmount(() => {
   <header class="site-header" :class="{ scrolled }">
     <div class="container bar">
       <a class="brand" href="#" aria-label="Cuenca, inicio">
-        <BrandMark />
-        <span class="brand-name">cuenca</span>
+        <BrandLogo />
       </a>
       <nav class="nav" aria-label="Principal">
         <div ref="list" class="anchors">
@@ -111,14 +110,6 @@ onBeforeUnmount(() => {
 
 .brand:hover :deep(.mark) {
   transform: rotate(-8deg) scale(1.06);
-}
-
-.brand-name {
-  font-family: var(--font-ui);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
 }
 
 .nav {

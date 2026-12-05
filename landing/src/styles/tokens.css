@@ -33,8 +33,13 @@
   --on-header: #fafafa;
   --on-header-muted: #a1a1a1;
 
-  /* Water of the brand mark: the app's logo keeps its green in both themes. */
-  --brand-water: #1d7a46;
+  /* Brand "Aguayo": four stepped stripes, always in this order (magenta, orange, green, indigo).
+     The wordmark text uses the indigo stripe on light surfaces and paper on dark ones. */
+  --brand-1: #c0395e;
+  --brand-2: #d06a1f;
+  --brand-3: #2f8a5b;
+  --brand-4: #2e3a8f;
+  --brand-wordmark: #2e3a8f;
 
   /* Amber accent: text-safe ink (>= 4.5:1 on light surfaces), chart fill and soft background */
   --amber: #935400;
@@ -133,6 +138,11 @@
     --primary-hover: #ffffff;
     --on-primary: #0a0a0a;
     --header-surface: #171717;
+    --brand-1: #e45c80;
+    --brand-2: #f29a4a;
+    --brand-3: #46b57c;
+    --brand-4: #8c9bf2;
+    --brand-wordmark: #f4ecdf;
     --on-header: #ededed;
     --on-header-muted: #8a8a8a;
     --amber: #f0b34b;
@@ -173,6 +183,11 @@
   --primary-hover: #ffffff;
   --on-primary: #0a0a0a;
   --header-surface: #171717;
+  --brand-1: #e45c80;
+  --brand-2: #f29a4a;
+  --brand-3: #46b57c;
+  --brand-4: #8c9bf2;
+  --brand-wordmark: #f4ecdf;
   --on-header: #ededed;
   --on-header-muted: #8a8a8a;
   --amber: #f0b34b;

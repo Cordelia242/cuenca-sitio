@@ -16,13 +16,13 @@ watch(inView, (seen) => {
   <section class="cta" aria-labelledby="cta-title">
     <div class="container">
       <div ref="panel" class="panel" :class="{ armed }" data-reveal>
-        <!-- Three tributaries that meet in one basin: the brand mark, drawn large. -->
+        <!-- The four stepped stripes of the brand mark, drawn large as outlines. -->
         <svg class="streams" viewBox="0 0 100 100" aria-hidden="true">
-          <g fill="none" stroke-linecap="round">
-            <path pathLength="1" d="M14 44 C14 68 30 86 50 86 C70 86 86 68 86 44" />
-            <path pathLength="1" d="M26 12 C26 32 44 38 46 54" />
-            <path pathLength="1" d="M50 8 L50 54" />
-            <path pathLength="1" d="M74 12 C74 32 56 38 54 54" />
+          <g fill="none">
+            <rect pathLength="1" x="8" y="11" width="84" height="15" rx="4.5" />
+            <rect pathLength="1" x="20" y="32" width="60" height="15" rx="4.5" />
+            <rect pathLength="1" x="32" y="53" width="36" height="15" rx="4.5" />
+            <rect pathLength="1" x="42.5" y="74" width="15" height="15" rx="4.5" />
           </g>
         </svg>
         <h2 id="cta-title">Empieza a darle trabajo a tu <em>dinero</em></h2>
@@ -73,13 +73,9 @@ watch(inView, (seen) => {
   transform: translate(-50%, -50%);
 }
 
-.streams path {
+.streams rect {
   stroke: rgb(255 255 255 / 0.08);
   stroke-width: 1.2;
-}
-
-.streams path:first-child {
-  stroke-width: 1.8;
 }
 
 .ctas {
@@ -115,25 +111,21 @@ watch(inView, (seen) => {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .armed .streams path {
+  .armed .streams rect {
     stroke-dasharray: 1;
     animation: stream 1.8s var(--ease-in-out) both;
   }
 
-  .armed .streams path:nth-child(2) {
+  .armed .streams rect:nth-child(2) {
     animation-delay: 150ms;
   }
 
-  .armed .streams path:nth-child(3) {
+  .armed .streams rect:nth-child(3) {
     animation-delay: 300ms;
   }
 
-  .armed .streams path:nth-child(4) {
+  .armed .streams rect:nth-child(4) {
     animation-delay: 450ms;
-  }
-
-  .armed .streams path:first-child {
-    animation-delay: 700ms;
   }
 
   @keyframes stream {

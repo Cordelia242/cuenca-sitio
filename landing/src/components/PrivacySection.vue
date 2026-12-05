@@ -65,14 +65,11 @@ watch(inView, (seen) => {
           />
           <g class="device">
             <rect x="132" y="120" width="56" height="80" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" />
-            <g transform="translate(140 130) scale(0.4)">
-              <path d="M18 64 Q34 58 50 64 T82 64 C79 77 66 86 50 86 C34 86 21 77 18 64 Z" fill="var(--brand-water)" />
-              <g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-width="7">
-                <path d="M14 44 C14 68 30 86 50 86 C70 86 86 68 86 44" stroke-width="9" />
-                <path d="M26 12 C26 32 44 38 46 54" />
-                <path d="M50 8 L50 54" />
-                <path d="M74 12 C74 32 56 38 54 54" />
-              </g>
+            <g transform="translate(143.2 130) scale(0.6)">
+              <rect x="0" y="0" width="56" height="10" rx="3" fill="var(--brand-1)" />
+              <rect x="8" y="14" width="40" height="10" rx="3" fill="var(--brand-2)" />
+              <rect x="16" y="28" width="24" height="10" rx="3" fill="var(--brand-3)" />
+              <rect x="23" y="42" width="10" height="10" rx="3" fill="var(--brand-4)" />
             </g>
           </g>
           <g class="labels" font-family="Inter Variable, system-ui, sans-serif" font-size="12" fill="var(--muted)" text-anchor="middle">

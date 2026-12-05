@@ -1,13 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <style>
-    .ink { stroke: #111111 }
-    @media (prefers-color-scheme: dark) { .ink { stroke: #fafafa } }
-  </style>
-  <path d="M18 64 Q34 58 50 64 T82 64 C79 77 66 86 50 86 C34 86 21 77 18 64 Z" fill="#1d7a46"/>
-  <g class="ink" fill="none" stroke-linecap="round">
-    <path d="M14 44 C14 68 30 86 50 86 C70 86 86 68 86 44" stroke-width="10"/>
-    <path d="M26 12 C26 32 44 38 46 54" stroke-width="9"/>
-    <path d="M50 8 L50 54" stroke-width="9"/>
-    <path d="M74 12 C74 32 56 38 54 54" stroke-width="9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+  <rect width="108" height="108" fill="#F4ECDF"/>
+  <g transform="translate(31.6 35) scale(0.8)">
+    <rect x="0" y="0" width="56" height="10" rx="3" fill="#C0395E"/>
+    <rect x="8" y="14" width="40" height="10" rx="3" fill="#D06A1F"/>
+    <rect x="16" y="28" width="24" height="10" rx="3" fill="#2F8A5B"/>
+    <rect x="23" y="42" width="10" height="10" rx="3" fill="#2E3A8F"/>
   </g>
 </svg>

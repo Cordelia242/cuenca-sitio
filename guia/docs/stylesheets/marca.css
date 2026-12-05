@@ -44,7 +44,7 @@
   --cuenca-dur-3: 240ms;
 }
 
-/* La cabecera usa la superficie oscura de los encabezados de la app en ambos modos; por eso el logo tiene trazos claros. */
+/* La cabecera usa la superficie oscura de los encabezados de la app en ambos modos; por eso el logo usa los colores de la marca para fondo oscuro. */
 [data-md-color-scheme="default"] {
   --md-primary-fg-color: #111111;
   --md-primary-fg-color--light: #333333;

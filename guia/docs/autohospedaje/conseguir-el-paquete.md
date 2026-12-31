@@ -1,28 +1,22 @@
 # Conseguir el paquete
 
-El **paquete del servidor** es una carpeta con la configuración de Docker Compose y los scripts para instalar, actualizar, respaldar, restaurar y diagnosticar. Se llama `deploy/tercero/`.
+El **paquete del servidor** es una carpeta con la configuración de Docker Compose y los scripts para instalar, actualizar, respaldar, restaurar y diagnosticar. Se llama `cuenca-selfhosted-<versión>`.
 
-## Cómo se entrega hoy
+## Cómo se entrega
 
-Por ahora, el paquete **todavía no se publica por separado**:
-
-- El paquete vive dentro del repositorio de Cuenca, en la carpeta `deploy/tercero/`.
-- La **imagen del gateway** (el servicio que recibe los cambios de los dispositivos) todavía no está publicada en un registro de contenedores. Se construye en tu equipo a partir de una copia del repositorio.
-
-Con una copia del repositorio, tienes dos formas de construir la imagen:
-
-- Deja que lo haga el instalador con `--construir` (lo verás en [Instalación guiada](instalacion.md)). Tarda unos minutos, solo la primera vez.
-- O constrúyela tú, desde la raíz del repositorio:
-
-    ```sh
-    docker build -f gateway/Dockerfile -t cuenca-gateway:local .
-    ```
-
-Cuando se publique la imagen, bastará con indicar su nombre con `--imagen-gateway` y ya no hará falta el repositorio.
-
-<!-- EDITAR: cuando el paquete y la imagen del gateway se publiquen, reemplaza el contenido de este bloque con la dirección de descarga del paquete y el nombre de la imagen fijada por digest (@sha256:...). Quita también la frase "Pendiente". -->
+<!-- EDITAR: cuando el autohospedaje se anuncie como disponible, reemplaza este bloque con la dirección de descarga del paquete. -->
 !!! info "Dónde descargar"
-    **Pendiente.** Todavía no hay una dirección pública para descargar el paquete ni la imagen del gateway. Cuando estén disponibles, los enlaces aparecerán aquí.
+    **Todavía no está disponible.** Los enlaces de descarga aparecerán aquí cuando lo esté.
+
+El paquete se entrega en un archivo `cuenca-selfhosted-<versión>.tar.gz`, junto con su `.sha256` para comprobarlo. Con los dos archivos en la misma carpeta, y con tu versión en lugar de `<versión>`:
+
+```sh
+sha256sum -c cuenca-selfhosted-<versión>.tar.gz.sha256
+tar -xzf cuenca-selfhosted-<versión>.tar.gz
+cd cuenca-selfhosted-<versión>
+```
+
+El instalador descarga la **imagen del gateway** (el servicio que recibe los cambios de los dispositivos) que corresponde a la versión de tu paquete.
 
 ## Qué trae el paquete
 

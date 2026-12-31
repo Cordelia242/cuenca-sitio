@@ -2,15 +2,23 @@
 
 `actualizar.sh` actualiza tu servidor de forma segura: primero hace un respaldo, después descarga las imágenes, recrea los servicios y comprueba que todo quedó sano.
 
-Desde `deploy/tercero/`:
+## Pasar a una versión nueva
 
-```sh
-./actualizar.sh                                              # la misma imagen del gateway, descargada otra vez
-./actualizar.sh --imagen-gateway <imagen nueva>@sha256:...   # otra imagen del gateway
-```
+1. Consigue el [paquete nuevo](conseguir-el-paquete.md) y su `.sha256`, y ponlos en una carpeta aparte.
+2. Comprueba la descarga y descomprímela sobre la carpeta de tu instalación. Tu `.env`, tus respaldos y tus datos se conservan:
 
-!!! info "Imagen del gateway"
-    Mientras la imagen del gateway no se publique, se construye en tu equipo (mira [Conseguir el paquete](conseguir-el-paquete.md)). Si no se puede descargar, `actualizar.sh` usa la copia de tu equipo y te lo avisa.
+    ```sh
+    sha256sum -c cuenca-selfhosted-<versión>.tar.gz.sha256
+    tar -xzf cuenca-selfhosted-<versión>.tar.gz --strip-components=1 -C <carpeta de tu instalación>
+    ```
+
+3. Actualiza y comprueba la versión:
+
+    ```sh
+    cd <carpeta de tu instalación>
+    ./actualizar.sh
+    curl -fsS https://cuenca.example.com/cuenca/v1/info
+    ```
 
 ## Qué hace, en orden
 
@@ -28,7 +36,7 @@ Si algo falla, el script imprime **cómo volver atrás**: la imagen anterior del
 
 | Opción | Qué hace |
 | --- | --- |
-| `--imagen-gateway IMAGEN` | Imagen nueva del gateway, mejor fijada por digest (`@sha256:...`). Se guarda en `.env`. |
+| `--imagen-gateway IMAGEN` | Otra imagen del gateway, mejor fijada por digest (`@sha256:...`). Se guarda en `.env`. Sin esta opción se usa la de tu paquete. |
 | `--sin-respaldo` | No respalda antes (no recomendado). |
 | `--frase-archivo ARCHIVO` | Archivo con la frase de paso del respaldo. |
 | `--espera SEGUNDOS` | Tiempo máximo para que todo esté sano. Por defecto, 300. |

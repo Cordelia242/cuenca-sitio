@@ -5,12 +5,12 @@ Presupuestar funciona cuando se vuelve un hábito. No necesitas horas: unos minu
 ## Cada vez que gastas o cobras
 
 - Registra el movimiento en el momento. En el teléfono te toma unos segundos con el botón **+**.
-- Elige bien el presupuesto en **¿Para qué es?**.
+- Elige bien el presupuesto: es la respuesta a **¿Para qué es?**
 - Cuando cobres, marca el ingreso como **Disponible para asignar** y repártelo ese mismo día.
 
 ## Una vez por semana
 
-- Mira **Inicio**: revisa **Presupuestos sobregastados** y tócalos para **Cubrir**.
+- Mira **Inicio**: si algún presupuesto aparece en **Necesita atención**, tócalo para cubrirlo.
 - Revisa que tus movimientos coincidan con lo que ves en tu banco.
 - Si algo cambió (una salida imprevista, una compra grande), mueve dinero entre presupuestos.
 
@@ -23,9 +23,9 @@ Presupuestar funciona cuando se vuelve un hábito. No necesitas horas: unos minu
 
 ## Al terminar el mes
 
-- Mira la tarjeta **Ejecución del mes** en **Inicio**: cuánto gastaste de lo que asignaste.
+- En el teléfono, mira la tarjeta **Este mes** en **Inicio**: cuánto gastaste de lo que planeaste. En la web, mira los gráficos de tu tablero.
 - Abre **Reportes** para ver en qué se te fue más dinero.
 - Pregúntate: ¿qué presupuesto se quedó corto? ¿Cuál sobró? Ajusta tus metas para el próximo mes.
 
 !!! tip "Concilia tus cuentas"
-    Una vez al mes, compara el saldo de tu cuenta en Cuenca con el de tu banco y marca los movimientos como **Conciliado**. Así sabes que tus números son reales. Lo explicamos en [Movimientos](../app/movimientos.md#conciliar-comparar-con-tu-banco).
+    Una vez al mes, compara el saldo de tu cuenta en Cuenca con el de tu banco y toca **Conciliar** en la cuenta. Así sabes que tus números son reales. Lo explicamos en [Movimientos](../app/movimientos.md#conciliar-comparar-con-tu-banco).

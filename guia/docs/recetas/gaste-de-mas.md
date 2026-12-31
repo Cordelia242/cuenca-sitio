@@ -4,9 +4,9 @@ El mercado salió más caro y tu presupuesto "Comida" quedó en **Bs -80**. No p
 
 ## Pasos
 
-1. Abre **Inicio**. Verás "Comida" en **Presupuestos sobregastados**.
-2. Toca **Cubrir**.
-3. En **¿De dónde sale el dinero?**, elige un presupuesto que tenga margen, como "Ocio y salidas".
+1. Abre **Inicio**. Verás "Comida" en **Necesita atención**.
+2. Tócalo para cubrirlo.
+3. Elige de dónde sale el dinero: un presupuesto que tenga margen, como "Ocio y salidas".
 4. Confirma. "Comida" vuelve a Bs 0.
 
 ## ¿De dónde saco el dinero?

@@ -14,8 +14,8 @@
 ??? question "Mi dominio no resuelve a este equipo"
     Crea o corrige el registro DNS `A` o `AAAA` hacia la IP pública del equipo. Sin él, el servidor no puede obtener su certificado HTTPS. Los cambios de DNS pueden tardar en propagarse.
 
-??? question "Dice que falta la imagen del gateway"
-    La imagen del gateway todavía no se publica. Ejecuta el instalador desde una copia del repositorio con `--construir`. Mira [Conseguir el paquete](conseguir-el-paquete.md).
+??? question "No se puede descargar la imagen del gateway"
+    El instalador la descarga de `ghcr.io`. Comprueba que el equipo tiene salida a Internet y que ningún cortafuegos bloquea esa dirección. Después, vuelve a ejecutar `./instalar.sh`.
 
 ??? question "El servidor no llegó a estar sano"
     El instalador muestra el estado de cada servicio y sus últimos registros. Algunas pistas que da el propio instalador:
@@ -35,13 +35,13 @@
 ## Uso
 
 ??? question "¿Puedo alojar los espacios de mi familia en mi servidor?"
-    Sí. Cada persona registra tu servidor en su app y recibe su propio servidorId, y tú lo agregas a tu lista con `./instalar.sh --servidores`. Recuerda que **puedes leer todos los datos de los espacios que alojas**, así que asegúrate de que lo saben. *El registro en la app llegará en una próxima versión.*
+    Sí. Cada persona registra tu servidor en su app y recibe su propio servidorId, y tú lo agregas a tu lista con `./instalar.sh --servidores`. Recuerda que **puedes leer todos los datos de los espacios que alojas**, así que asegúrate de que lo saben. *El registro en la app todavía no está disponible.*
 
 ??? question "¿Puedo mover un espacio entre la nube y mi servidor, o entre dos servidores?"
-    Todavía no. La app no tiene, por ahora, la opción de mover un espacio a un servidor propio. Llegará en una próxima versión.
+    Todavía no está disponible.
 
 ??? question "¿La app de la tienda se conecta a servidores propios?"
-    Todavía no. La app no tiene, por ahora, la pantalla para registrar un servidor ni guardar espacios en él.
+    Todavía no está disponible.
 
 ??? question "Si alguien sale de un espacio, ¿cuándo pierde el acceso a mi servidor?"
     En unos 15 minutos, cuando vence su permiso. La copia que ya tenía en su dispositivo se queda allí.

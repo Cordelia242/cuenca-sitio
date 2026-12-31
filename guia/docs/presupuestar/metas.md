@@ -45,7 +45,10 @@ En el plan, cada presupuesto con meta muestra su estado:
 - **Financiada**: ya tiene lo que necesita.
 - **Le falta dinero**: todavía no llega a la meta de este período.
 
-En el detalle del presupuesto verás **Necesario este mes**: lo que falta para cumplir la meta.
+En el detalle del presupuesto verás la meta y lo que falta para cumplirla este mes. Cuando ya la cumpliste, dice **Este mes no le falta nada**.
+
+!!! tip "Una meta sugerida"
+    En el teléfono, si eliges un **Tipo** al crear o editar un presupuesto y respondes sus preguntas, Cuenca te propone una **Meta sugerida**. Toca **Usar la meta sugerida** para aceptarla.
 
 !!! tip "Un mes difícil"
     Si un mes no puedes cumplir una meta, usa **Posponer este mes**. La meta sigue ahí y vuelve el mes siguiente.

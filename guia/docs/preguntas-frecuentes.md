@@ -43,21 +43,27 @@
     Como una transferencia desde tu banco a la tarjeta. Mira [Pagué la tarjeta](recetas/pague-la-tarjeta.md).
 
 ??? question "¿Dónde pongo a quién le pagué?"
-    Cuenca no tiene un campo aparte para eso. Escríbelo en el **Título** ("Farmacia Central") o en las **Notas**.
+    En el campo **Persona**, al registrar el movimiento. Puede ser una tienda ("Farmacia Central"), un amigo o tu trabajo. Mira [Movimientos](app/movimientos.md).
 
 ??? question "Me equivoqué al registrar un movimiento. ¿Cómo lo arreglo?"
-    Justo después de guardar puedes tocar **Deshacer**. Si ya pasó, toca el movimiento para editarlo. Si está **Conciliado**, primero activa **Editar conciliaciones** en la configuración.
+    Justo después de guardar puedes tocar **Deshacer**. Si ya pasó, toca el movimiento para editarlo. Si está **Conciliado**, primero usa **Deshacer la última conciliación** en la cuenta. Mira [Conciliar](app/movimientos.md#conciliar-comparar-con-tu-banco).
 
 ??? question "¿Puedo eliminar una cuenta?"
-    Solo si no tiene movimientos. Si tiene, ciérrala con **Cerrar cuenta**: se guarda su historial y ya no acepta movimientos nuevos.
+    Solo si no tiene movimientos. Si tiene, déjala en saldo 0 y usa **Cerrar cuenta**: se guarda su historial y ya no acepta movimientos nuevos. Una cuenta cerrada no se puede volver a abrir.
 
 ??? question "¿Puedo traer los movimientos de mi banco?"
-    Sí, si tu banco te deja descargarlos como archivo CSV. Mira [Importar movimientos](app/importar.md).
+    Sí, si tu banco te deja descargarlos. En el teléfono puedes importar un archivo CSV. En la web, también un Excel o un PDF con texto. Mira [Importar movimientos](app/importar.md).
+
+??? question "¿Puedo registrar un gasto con una foto del comprobante?"
+    Sí, en el teléfono. Mantén presionado **+** y toca **Escanear comprobante**. Mira [Escanear comprobantes](app/comprobantes.md).
 
 ## Sobre tus datos
 
 ??? question "¿Dónde se guardan mis datos?"
-    En el teléfono, en tu dispositivo. Si inicias sesión con tu cuenta de Cuenca, tus espacios también se sincronizan para que puedas verlos en otros dispositivos y compartirlos.
+    En el teléfono, en tu dispositivo. Si inicias sesión con tu cuenta de Cuenca, puedes elegir qué espacios guardar también en la nube, para verlos en otros dispositivos y compartirlos. Mira [Dónde se guarda un espacio](app/espacios-compartidos.md#donde-se-guarda-un-espacio).
+
+??? question "¿Cuenca guarda dónde estoy?"
+    Solo si le das permiso en el teléfono. Entonces guarda dónde registraste cada movimiento, únicamente con la app abierta. En un espacio compartido, las demás personas pueden verlo. Puedes borrar las ubicaciones de tu espacio Personal y de los espacios que son tuyos y las registran. No se puede deshacer. Mira [Borrar tus ubicaciones](app/mapa-y-lugares.md#borrar-tus-ubicaciones).
 
 ??? question "Cambié de teléfono. ¿Cómo paso mis datos?"
     Si usas una cuenta de Cuenca, inicia sesión en el teléfono nuevo y tus espacios sincronizados llegarán solos. Si no, haz un respaldo con **Exportar respaldo (JSON)** en el teléfono viejo y restáuralo con **Importar respaldo** en el nuevo. Mira [Configuración y respaldo](app/configuracion-y-respaldo.md#respaldo).
@@ -69,7 +75,7 @@
     No. Si pagas un gasto compartido con una cuenta personal, solo ven "Cuenta Personal de" tu nombre, sin nombre de cuenta ni saldo.
 
 ??? question "¿Puedo guardar mis datos en un servidor propio?"
-    Todavía no. Ya existe un paquete para instalar tu propio servidor, pero la app todavía no permite guardar espacios en él. Cuando llegue, los movimientos, las cuentas y los presupuestos de esos espacios vivirán en tu servidor, y los datos del libro de esos espacios no pasarán por la nube de Cuenca, que guardará tu cuenta, las personas de cada espacio y en qué servidor vive cada uno. Es gratis. Mira [Autohospedaje](autohospedaje/index.md).
+    Todavía no está disponible. Cuando lo esté, los movimientos, las cuentas y los presupuestos de esos espacios vivirán en tu servidor. La nube de Cuenca guardará tu cuenta, las personas de cada espacio y en qué servidor vive cada uno. Mira [Autohospedaje](autohospedaje/index.md).
 
 ??? question "Si alguien aloja mi espacio en su servidor, ¿puede ver mis datos?"
     Sí. Quien opera un servidor puede leer todos los datos de los espacios que aloja. Únete solo a espacios alojados en servidores de personas en las que confías. Mira [Autohospedaje](autohospedaje/index.md).

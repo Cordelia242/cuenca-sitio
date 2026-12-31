@@ -20,7 +20,9 @@ Crea un presupuesto para cada gasto irregular y ponle una meta:
 - Si se repite cada año, usa una meta **Rellenar hasta** con frecuencia **Anual** y la fecha del pago.
 - Si es una sola vez, usa **Tener un saldo** con **Con fecha límite**.
 
-Cuenca calcula cuánto apartar cada mes y te lo pide en **Necesario este mes**.
+Cuenca calcula cuánto apartar cada mes y te dice cuánto falta en el detalle del presupuesto.
+
+En el teléfono puedes ir más rápido: al crear el presupuesto, elige su **Tipo** (por ejemplo, un seguro o una matrícula). Cuenca te pregunta cuánto es y cuándo vence, y te propone una **Meta sugerida**. Con la función **Recordatorio** también te avisa cuando se acerca la fecha.
 
 ## Ideas de gastos irregulares
 

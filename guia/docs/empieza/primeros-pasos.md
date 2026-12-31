@@ -6,10 +6,12 @@ En esta página dejas Cuenca lista para usar: abres la app, creas tu primera cue
 
 === "En el teléfono"
 
-    1. Abre la app. Verás una bienvenida en dos pasos.
+    1. Abre la app. Verás una bienvenida corta, en cuatro pasos.
     2. En el primer paso, la app te cuenta cómo funciona el plan. Toca **Empezar**.
-    3. En el segundo paso, elige **en qué moneda quieres ver tus totales**. Si vives en Bolivia, deja **Bs**. Podrás cambiarla más adelante desde **Más → Monedas**.
-    4. Al terminar empieza un recorrido corto por la app. Te muestra cada pestaña y te deja probar a registrar un ingreso de ejemplo. Nada de lo que hagas en el recorrido se guarda.
+    3. En **¿En qué moneda quieres ver tus totales?**, elige la tuya. Si vives en Bolivia, deja **Bs**. Toca **Continuar**. Podrás cambiarla más adelante en **Más → Ajustes → Monedas y tipos de cambio**.
+    4. Después vienen unas preguntas sobre ti. Son opcionales: puedes responderlas o tocar **Saltar preguntas**.
+    5. En **Por dónde empezar** verás unas pocas recomendaciones, cada una con su botón **Configurar**. Toca **Ir a Cuenca** cuando quieras entrar.
+    6. Al terminar empieza un recorrido corto por la app, con un ingreso de ejemplo. Nada de lo que hagas en el recorrido se guarda.
 
     No necesitas crear una cuenta de Cuenca para usar la app en el teléfono. Tu plan se guarda en tu dispositivo y funciona sin conexión.
 
@@ -19,10 +21,10 @@ En esta página dejas Cuenca lista para usar: abres la app, creas tu primera cue
     2. En la pantalla **Tu cuenta**, toca **Iniciar sesión con Google**. Si es tu primera vez, toca **Crear cuenta con Google**.
     3. Cuenca te ofrece un recorrido rápido. Toca **Hacer el recorrido** para conocer la app, o **Ahora no** para empezar directamente.
 
-    En la web siempre necesitas una cuenta de Cuenca. Si ya usas la app del teléfono con la misma cuenta, tus espacios aparecen solos.
+    En la web siempre necesitas una cuenta de Cuenca. Si ya usas la app del teléfono con la misma cuenta, aparecen solos los espacios que guardas en la nube.
 
 !!! tip "Ayuda en cada pantalla"
-    En el teléfono, cada pantalla tiene un botón **?** arriba con una explicación corta. Si quieres repetir el recorrido de bienvenida, ve a **Más → Ver tutorial**.
+    En el teléfono, ve a **Más → Ayuda**. Ahí puedes **Ver tutorial de bienvenida** otra vez o elegir una pantalla en **Tour de cada pantalla**. En la web, abre **Recorrido de ayuda** en la pantalla en la que estés.
 
 ## 2. Conoce tu espacio "Personal"
 
@@ -38,7 +40,7 @@ Tu espacio ya trae presupuestos de ejemplo, ordenados en grupos:
 | Personal | Educación, Ropa, Ocio y salidas |
 | Ahorro | Fondo de emergencia, Metas |
 
-Puedes cambiarles el nombre, borrar los que no uses o crear otros. Lo verás en [Presupuestos y grupos](../presupuestar/presupuestos-y-grupos.md).
+Puedes cambiarles el nombre, ocultar los que no uses y crear otros. Lo verás en [Presupuestos y grupos](../presupuestar/presupuestos-y-grupos.md).
 
 ## 3. Crea tu primera cuenta
 
@@ -47,7 +49,7 @@ Una **cuenta** es un lugar donde tienes dinero: tu billetera, tu cuenta del banc
 === "En el teléfono"
 
     1. Ve a **Más → Cuentas**.
-    2. Toca **+** (**Nueva cuenta**).
+    2. Toca **Nueva cuenta** (el botón **+**).
     3. Escribe un **Nombre**, por ejemplo "Banco" o "Billetera".
     4. Elige el **Tipo**. Para tu cuenta del banco, **Cuenta corriente** o **Caja de ahorro**. Para el dinero en mano, **Efectivo**.
     5. En **Saldo inicial**, escribe cuánto tiene hoy esa cuenta.
@@ -82,10 +84,10 @@ Cuando cobras tu sueldo, lo registras como un **Ingreso**.
 
 === "En el teléfono"
 
-    1. Toca el botón **+** del centro.
-    2. Elige **Ingreso**.
-    3. Escribe el **Monto**, por ejemplo Bs 4.000, y un **Título**, como "Sueldo".
-    4. En **¿Para qué es?**, elige **Disponible para asignar**.
+    1. En **Inicio**, mantén presionado el botón **+** y elige **Ingreso**.
+    2. Escribe el **Monto**, por ejemplo Bs 4.000.
+    3. En **Persona**, elige quién te paga o escribe su nombre, por ejemplo "Mi trabajo". Es opcional.
+    4. En **Presupuesto**, elige **Disponible para asignar**.
     5. Elige la **Cuenta** donde entró el dinero.
     6. Toca **Guardar**.
 
@@ -99,10 +101,11 @@ Cuando cobras tu sueldo, lo registras como un **Ingreso**.
 
 === "En la web"
 
-    1. En **Inicio**, toca **Registrar movimiento**. En **Movimientos** también puedes pulsar la tecla **N**.
-    2. Escribe el monto, el título "Sueldo" y elige la cuenta.
-    3. En **¿Para qué es?**, elige **Disponible para asignar**.
-    4. Guarda.
+    1. En **Inicio**, toca **Registrar**. En **Movimientos** toca **Nuevo** o pulsa la tecla **N**.
+    2. Escribe el monto con **+** delante, para que sea un ingreso: por ejemplo, `+4000`.
+    3. Si quieres, escribe en **Persona** quién te paga. Elige la **Cuenta**.
+    4. En **¿Para qué es?**, elige **Disponible para asignar**.
+    5. Toca **Guardar**.
 
 ## 5. Reparte tu dinero
 
@@ -114,7 +117,7 @@ Ahora viene lo más importante: darle un trabajo a cada boliviano.
     2. Arriba verás la tarjeta **Disponible para asignar** con tu dinero. Toca **Asignar**.
     3. Toca un presupuesto y escribe cuánto le das. Por ejemplo, Bs 1.500 para "Alquiler o anticrético".
     4. Repite con los demás presupuestos.
-    5. Confirma con el botón **Asignar** de abajo.
+    5. Confirma con el botón de abajo, que dice cuánto asignas y a cuántos presupuestos.
 
     <figure class="clip">
       <video autoplay muted loop playsinline preload="metadata" width="324" height="720" poster="../../videos/asignar-el-sueldo.jpg" aria-label="En el teléfono: repartir el sueldo entre Alquiler, Comida y Transporte desde Planes → Asignar.">
@@ -130,17 +133,17 @@ Ahora viene lo más importante: darle un trabajo a cada boliviano.
     2. En la columna **Asignado** de cada presupuesto, escribe cuánto le das.
     3. O toca **Asignar** en la tarjeta **Disponible para asignar** para repartir varios a la vez.
 
-Cuando **Disponible para asignar** llega a cero, verás **Todo asignado**. Ya tienes tu primer plan.
+Cuando **Disponible para asignar** llega a cero, todo tu dinero tiene un trabajo. Ya tienes tu primer plan.
 
 !!! tip "No tienes que acertar a la primera"
     Tu plan no es un contrato. Si a mitad de mes ves que te falta para la comida y te sobra para la ropa, mueves dinero de uno a otro. Eso es presupuestar.
 
 ## 6. Registra tu primer gasto
 
-1. Toca **+** (en la web, **Registrar movimiento** en **Inicio**).
-2. Deja **Gasto**, escribe el monto y el título, por ejemplo "Mercado".
-3. En **¿Para qué es?**, elige "Comida".
-4. Elige la cuenta con la que pagaste y guarda.
+1. Toca **+** (en la web, **Registrar** en **Inicio**). Se abre un gasto nuevo.
+2. Escribe el monto. En **Persona** puedes anotar a quién le pagaste, por ejemplo "Mercado".
+3. En **Presupuesto** (en la web, **¿Para qué es?**), elige "Comida".
+4. Elige la cuenta con la que pagaste y toca **Guardar**.
 
 <figure class="clip">
   <video autoplay muted loop playsinline preload="metadata" width="324" height="720" poster="../../videos/registrar-gasto.jpg" aria-label="En el teléfono: registrar un gasto de Bs 85,50 en Comida, pagado con la Billetera.">

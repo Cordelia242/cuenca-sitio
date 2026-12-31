@@ -2,7 +2,7 @@
 
 Si prefieres no usar el instalador, puedes preparar el servidor a mano con `generar-secretos.sh`, el archivo `.env` y Docker Compose. Para la mayoría de las personas, la [instalación guiada](instalacion.md) es más simple y revisa más cosas por ti.
 
-Haz todo desde la carpeta `deploy/tercero/`.
+Haz todo desde la [carpeta del paquete](conseguir-el-paquete.md).
 
 ## 1. Genera las contraseñas
 
@@ -31,7 +31,7 @@ Abre `.env` y completa las variables obligatorias. Si falta alguna, `docker comp
 | `CUENCA_ORIGEN` | sí | La dirección pública, por ejemplo `https://cuenca.example.com`, sin ruta ni barra final. Debe ser exactamente la dirección que registraste en la app. |
 | `CUENCA_SERVIDORES_PERMITIDOS` | sí | Los servidorId que aceptas, separados por comas. |
 | `CUENCA_CORREO` | no | Correo de contacto para los avisos del certificado. |
-| `CUENCA_GATEWAY_IMAGEN` | no | Imagen del gateway que se usa en lugar de construirla. Por defecto, `cuenca-gateway:local`. |
+| `CUENCA_GATEWAY_IMAGEN` | no | Otra imagen del gateway. Por defecto, la publicada para la versión de tu paquete. |
 | `CADDY_IP`, `CADDY_PUERTO_HTTP`, `CADDY_PUERTO_HTTPS` | no | Dirección y puertos publicados. Por defecto, `0.0.0.0`, `80` y `443`. |
 
 `env.example` trae otras variables opcionales, comentadas. Normalmente no hace falta cambiarlas.
@@ -47,17 +47,9 @@ Los servicios leen su configuración con sus propios usuarios, no con el tuyo. S
 chmod 644 powersync/powersync.yaml sync-config.yaml Caddyfile
 ```
 
-## 4. Construye la imagen del gateway
+## 4. Arranca
 
-Desde la raíz del repositorio (mira [Conseguir el paquete](conseguir-el-paquete.md)):
-
-```sh
-docker build -f gateway/Dockerfile -t cuenca-gateway:local .
-```
-
-## 5. Arranca
-
-De vuelta en `deploy/tercero/`:
+Docker descarga las imágenes la primera vez:
 
 ```sh
 docker compose up -d --wait

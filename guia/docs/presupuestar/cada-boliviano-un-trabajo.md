@@ -20,7 +20,7 @@ Tu tarea es repartirlo entre tus presupuestos hasta que **Disponible para asigna
     | Fondo de emergencia | Bs 300 |
     | **Total** | **Bs 3.000** |
 
-    **Disponible para asignar** queda en Bs 0. Cuenca te muestra **Todo asignado**.
+    **Disponible para asignar** queda en Bs 0. Todo tu dinero ya tiene un trabajo.
 
 ## ¿Por qué hasta cero?
 
@@ -35,11 +35,11 @@ Reparte el dinero que ya está en tus cuentas, no el que vas a cobrar a fin de m
 
 ## Si te pasas
 
-Si asignas más de lo que tienes, verás **Asignaste de más** y la tarjeta en rojo. La solución es quitar dinero de algún presupuesto hasta volver a cero. Es la forma que tiene Cuenca de decirte: "estás planeando con dinero que no existe".
+Si asignas más de lo que tienes, **Disponible para asignar** queda en negativo, con el monto en rojo. La solución es quitar dinero de algún presupuesto hasta volver a cero. Es la forma que tiene Cuenca de decirte: "estás planeando con dinero que no existe".
 
 ## Qué alimenta Disponible para asignar
 
-Si tocas **Ver desglose**, Cuenca te muestra de dónde sale el número:
+Toca el monto de **Disponible para asignar** en el plan y Cuenca te muestra de dónde sale el número:
 
 - **Sobrante de meses anteriores**: lo que no asignaste antes.
 - **Ingresos del mes**: lo que entró y marcaste como **Disponible para asignar**.
@@ -47,4 +47,4 @@ Si tocas **Ver desglose**, Cuenca te muestra de dónde sale el número:
 - **Sobregasto del mes anterior**: si gastaste de más en efectivo el mes pasado (se resta). Lo verás en [Cuando gastas de más](sobregasto.md).
 - **Asignado en meses futuros**: si ya adelantaste dinero al próximo mes (se resta).
 
-En espacios compartidos también pueden aparecer **Aportes de miembros** y **Transferencias con cuentas de seguimiento**.
+También puede aparecer **Transferencias con cuentas de seguimiento o eliminadas** y, en los espacios compartidos, **Aportes de miembros**.

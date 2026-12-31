@@ -1,20 +1,25 @@
 # Inicio
 
-**Inicio** es la primera pantalla de Cuenca. Te da un vistazo rápido de tu mes: cuánto tienes, cuánto te queda por repartir y qué presupuestos necesitan atención.
+**Inicio** es la primera pantalla de Cuenca. Te dice de un vistazo cómo va tu mes, cuánto te queda por repartir y qué necesita tu atención.
 
 ## Qué ves en Inicio
 
-- **Tu espacio**: arriba, el nombre del espacio en el que estás. Tócalo para cambiar de espacio.
-- **Mis cuentas** (en la web, **Cuentas del plan**): tus cuentas con su saldo. Toca **Ver todas** para la lista completa.
-- **Disponible para asignar**: lo que todavía no repartiste, con los **Ingresos** y **Gastos** del mes. Tiene los botones **Asignar** y **Ver desglose**.
-- **Resumen**: el **Saldo en cuentas del plan** y, si tienes cuentas de seguimiento, tu **Patrimonio**.
-- **Presupuestos sobregastados**: los presupuestos en negativo, cada uno con su botón **Cubrir**.
-- **Gasto por presupuesto**: un gráfico de en qué se va tu dinero este mes.
-- **Asignación por presupuesto**: cómo repartiste el dinero asignado del mes.
-- **Ejecución del mes**: "Has gastado tanto de lo que asignaste". Si pasa del 100 %, gastaste más de lo planeado.
-- **Movimientos recientes**: lo último que registraste. Toca **Ver todo** para verlos todos.
+=== "En el teléfono"
 
-En la web también verás **Próximas programadas**: los movimientos programados que vienen.
+    - **Tu espacio**: arriba, el nombre del espacio en el que estás. Tócalo para cambiar de espacio.
+    - **La campana**: tus [avisos](configuracion-y-respaldo.md#avisos).
+    - **Sin plan todavía**: el dinero que aún no repartiste. Debajo, un solo botón te propone lo que toca hacer: **Cubrir los sobregastos**, **Mover de otro presupuesto**, **Repartir en presupuestos** o **Corregir**, si asignaste dinero que no tienes. Cuando todo está en orden, dice **Cada boliviano tiene un trabajo ✓** (o el nombre de tu moneda).
+    - **Necesita atención**: los presupuestos en los que gastaste de más.
+    - **Este mes**: cuánto gastaste de lo que planeaste, en qué día del mes vas y si llevas buen ritmo (**Vas al ritmo esperado** o **Vas más rápido de lo esperado**).
+    - **Movimientos recientes**: lo último que registraste.
+    - **El botón +**: abajo a la derecha, para registrar.
+
+=== "En la web"
+
+    - **Tu tablero**: los gráficos del tablero predeterminado de [Reportes](reportes-y-analisis.md). Al empezar es el tablero **Resumen**, con tus gastos, tus ingresos y en qué se va tu dinero.
+    - **El periodo**: elige si los gráficos muestran **Este mes**, **30 días**, **3 meses**, **12 meses**, **Este año** u otro. Con **Cada gráfico**, cada uno usa el suyo.
+    - **Necesita atención**: los presupuestos en los que gastaste de más.
+    - Los botones **Registrar** y **Asignar**, para hacerlo sin salir de Inicio.
 
 ## Tareas comunes
 
@@ -22,43 +27,42 @@ En la web también verás **Próximas programadas**: los movimientos programados
 
 === "En el teléfono"
 
-    Usa los accesos **Transacción** o **Transferencia** de Inicio, o el botón **+** del centro.
+    - Toca **+** para anotar un gasto.
+    - Mantén presionado **+** para elegir otra cosa: **Escanear comprobante**, **Modo compra**, **Transferencia**, **Ingreso** o **Gasto**.
 
 === "En la web"
 
-    Toca **Registrar movimiento**.
+    Toca **Registrar**.
+
+Los pasos completos están en [Movimientos](movimientos.md).
 
 ### Cubrir un sobregasto
 
-1. En **Presupuestos sobregastados**, toca **Cubrir** junto al presupuesto.
-2. Elige de qué presupuesto sale el dinero y cuánto.
-3. Confirma.
-
-Si el sobregasto fue con tarjeta de crédito, Cuenca te avisa que se suma a la deuda de la tarjeta y que no necesitas cubrirlo.
-
-### Ocultar los montos
-
-¿Estás en un lugar público? Toca el ícono del ojo (**Ocultar saldo**) y los montos se ocultan. Tócalo otra vez para verlos.
-
-En la web puedes hacer que Cuenca recuerde esta opción con **Ocultar montos en Inicio**, en **Configuración**.
-
-### Ordenar tus cuentas
-
 === "En el teléfono"
 
-    1. Toca el lápiz (**Editar inicio**).
-    2. Usa las flechas para subir o bajar cada cuenta.
-    3. Toca **Guardar**.
+    1. En **Necesita atención**, toca el presupuesto.
+    2. Elige de dónde sale el dinero y cuánto.
+    3. Confirma.
+
+    Si tienes dinero sin repartir, **Cubrir los sobregastos** los cubre todos de una vez. Si no alcanza, Cuenca te dice cuánto queda sin cubrir.
 
 === "En la web"
 
-    Toca **Editar cuentas** y arrastra las cuentas al orden que prefieras.
+    En **Necesita atención**, toca el presupuesto para cubrirlo o verlo en el plan.
 
-### Ver todos tus movimientos juntos
+Si el sobregasto fue con tarjeta de crédito, se suma a la deuda de la tarjeta y no es obligatorio cubrirlo. Lo explicamos en [Cuando gastas de más](../presupuestar/sobregasto.md).
 
-Desde Inicio puedes abrir el **Histórico**: todos los movimientos de todas tus cuentas en una sola lista. Es solo para consultar: para cambiar algo, ve a **Movimientos** o a la cuenta.
+### Ocultar los montos
+
+¿Estás en un lugar público? Toca el ícono del ojo (**Ocultar saldo** en el teléfono, **Ocultar montos** en la web) y los montos se ocultan. Tócalo otra vez para verlos.
+
+### Cambiar lo que muestra Inicio
+
+En la web, toca **Editar tablero** para agregar, quitar o cambiar gráficos. Si prefieres otro tablero, ábrelo en **Reportes** y elige **Usar como predeterminado**.
+
+En el teléfono, Inicio muestra siempre las mismas tarjetas. Tus gráficos están en **Más → Reportes**.
 
 ## Consejos
 
 !!! tip "Tu chequeo de un minuto"
-    Abre Inicio una vez al día. Si **Disponible para asignar** no está en cero o hay algo en **Presupuestos sobregastados**, ya sabes qué hacer.
+    Abre Inicio una vez al día. Si queda dinero sin repartir o hay algo en **Necesita atención**, ya sabes qué hacer.

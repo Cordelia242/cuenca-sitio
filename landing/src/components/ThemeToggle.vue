@@ -30,13 +30,13 @@ onMounted(() => (ready.value = true))
   width: 2.5rem;
   height: 2.5rem;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink);
+  background: transparent;
+  color: var(--md-on-surface-variant);
   cursor: pointer;
   transition:
-    border-color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
     transform var(--dur-3) var(--ease-out);
 }
 
@@ -45,14 +45,14 @@ onMounted(() => (ready.value = true))
 }
 
 .toggle:hover {
-  border-color: var(--line-strong);
+  background: color-mix(in srgb, currentColor var(--capa-hover), transparent);
   transform: rotate(-12deg);
 }
 
 .toggle svg {
   grid-area: 1 / 1;
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.4rem;
+  height: 1.4rem;
   transition:
     transform var(--dur-3) var(--ease-out),
     opacity var(--dur-2) var(--ease-out);

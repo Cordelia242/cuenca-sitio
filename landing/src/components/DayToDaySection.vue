@@ -1,31 +1,32 @@
 <script setup lang="ts">
-import AppIcon from './mock/AppIcon.vue'
+import ShapeIcon, { type Tone } from './mock/ShapeIcon.vue'
 import type { IconName } from './mock/icons'
+import { rowShape } from './mock/shapes'
 
-const moments: { when: string; text: string; icon: IconName; tone: string }[] = [
+const moments: { when: string; text: string; icon: IconName; tone: Tone }[] = [
   {
     when: 'Antes de pagar el almuerzo',
     text: 'Miras tu presupuesto Comida y sabes si alcanza, sin hacer cuentas en la cabeza.',
-    icon: 'box',
-    tone: 'yellow',
+    icon: 'utensils',
+    tone: 'amarillo',
   },
   {
     when: 'Cuando te pasas',
     text: 'No pasa nada: cubres el sobregasto moviendo dinero desde otro presupuesto, y el plan sigue cuadrando.',
     icon: 'swap',
-    tone: 'blue',
+    tone: 'azul',
   },
   {
     when: 'A fin de mes',
     text: 'Las cuotas, el alquiler y los servicios ya tenían su dinero apartado; las metas avanzan solas.',
-    icon: 'home',
-    tone: 'violet',
+    icon: 'key',
+    tone: 'violeta',
   },
   {
     when: 'Con quien vives',
     text: 'Compartes un espacio, registran juntos y Cuenca muestra quién debe cuánto.',
     icon: 'users',
-    tone: 'green',
+    tone: 'verde',
   },
 ]
 </script>
@@ -38,9 +39,9 @@ const moments: { when: string; text: string; icon: IconName; tone: string }[] = 
         <h2 id="dia-title">Lo que cambia en tu <em>día a día</em></h2>
         <p class="lede">El cambio no es anotar gastos: es decidir antes a dónde va tu dinero.</p>
       </div>
-      <ol class="moments card">
+      <ol class="moments segmentada">
         <li v-for="(m, i) in moments" :key="m.when" class="moment" data-reveal :style="{ '--i': i }">
-          <span class="tile" :class="m.tone"><AppIcon :name="m.icon" /></span>
+          <ShapeIcon class="icon" :icon="m.icon" :shape="rowShape(i)" :tone="m.tone" />
           <div>
             <h3>{{ m.when }}</h3>
             <p>{{ m.text }}</p>
@@ -69,44 +70,28 @@ const moments: { when: string; text: string; icon: IconName; tone: string }[] = 
   }
 }
 
-.moments {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-  list-style: none;
-}
-
 .moment {
   display: flex;
   gap: var(--s4);
   padding: clamp(1.25rem, 3vw, 1.75rem);
-  transition: background-color var(--dur-2) var(--ease-out);
+  background: var(--md-surface-container);
 }
 
-.moment + .moment {
-  border-top: 1px solid var(--line);
+.icon {
+  --lado: 3.25rem;
 }
 
-.moment:hover {
-  background: var(--sunken);
-}
-
-.moment .tile {
-  transition: transform var(--dur-3) var(--ease-out);
-}
-
-.moment:hover .tile {
-  transform: scale(1.08) rotate(-4deg);
+.moment:hover :deep(.back) {
+  transform: rotate(40deg);
 }
 
 .moment p {
   margin-top: var(--s1);
-  color: var(--ink-2);
+  color: var(--md-on-surface-variant);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .moment:hover .tile {
+  .moment:hover :deep(.back) {
     transform: none;
   }
 }

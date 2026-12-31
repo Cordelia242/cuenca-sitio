@@ -30,8 +30,8 @@ const year = new Date().getFullYear()
 <style scoped>
 .footer {
   padding-block: var(--s9) var(--s8);
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  background: var(--md-surface-container);
+  color: var(--md-on-surface-variant);
 }
 
 .wrap {
@@ -46,14 +46,11 @@ const year = new Date().getFullYear()
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--ink);
 }
 
 .motto {
   margin-top: var(--s3);
-  color: var(--ink-2);
-  font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: var(--texto-title-md);
 }
 
 ul {
@@ -74,12 +71,12 @@ a {
 }
 
 a:hover {
-  color: var(--ink);
-  text-decoration-color: var(--amber-fill);
+  color: var(--md-on-surface);
+  text-decoration-color: var(--md-primary);
 }
 
 .copy {
   flex-basis: 100%;
-  font-size: 0.9rem;
+  font-size: var(--texto-label-lg);
 }
 </style>

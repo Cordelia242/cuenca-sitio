@@ -4,7 +4,8 @@ Sitio público de [Cuenca](https://panel.cuenca.app), la app para presupuestar e
 
 - **Página de la app** (`landing/`): hecha con Vite, Vue 3 y TypeScript. Incluye la sección **Planes** (`#planes`), con la comparación de los planes, ejemplos y preguntas frecuentes; muestra el plan Familiar a USD 3 al mes como precio informativo (todavía no se puede comprar; el precio vigente será el de cada tienda).
 - **Guía de uso** (`guia/`): guía para personas usuarias, hecha con MkDocs Material.
-- **Diseño** (`docs/investigacion-de-diseno.md`): referentes investigados, estilo propio y lenguaje de movimiento. La página usa los tokens del sistema de diseño de la app (`landing/src/styles/tokens.css`) y se prerenderiza al compilar, así que se lee completa sin JavaScript. Hay capturas en `docs/capturas/`.
+- **Diseño** (`docs/investigacion-de-diseno.md`): referentes investigados, estilo propio y lenguaje de movimiento. La página se prerenderiza al compilar, así que se lee completa sin JavaScript. Hay capturas en `docs/capturas/`.
+- **Tokens** (`landing/src/styles/tokens.css`): colores, tipografía, formas y movimiento del sistema de diseño de la app (Material 3 Expressive, estilo «ambar»). Es el único archivo con valores de color y lo usan la página y la guía: `guia/docs/stylesheets/tokens.css` es un enlace simbólico a él. En Windows, clona con `git config core.symlinks true`. La fuente es Roboto, servida desde el propio sitio.
 - **Política de privacidad** (`guia/docs/privacidad.md`): página pública de la guía en <https://cuenca.app/guia/privacidad/>, enlazada desde el pie de la página y desde la sección Privacidad. Es la URL que se declara en Google Play.
 
 Se publica en Cloudflare Pages: <https://cuenca.app/> (la guía está en <https://cuenca.app/guia/>).

@@ -90,10 +90,12 @@ nav:
       - Inicio: app/inicio.md
       - El plan: app/plan.md
       - Movimientos: app/movimientos.md
+      - Escanear comprobantes: app/comprobantes.md
       - Movimientos programados: app/programadas.md
       - Cuentas y tarjetas: app/cuentas-y-tarjetas.md
       - Calendario: app/calendario.md
       - Importar movimientos: app/importar.md
+      - Mapa y lugares: app/mapa-y-lugares.md
       - Reportes y análisis: app/reportes-y-analisis.md
       - Espacios compartidos: app/espacios-compartidos.md
       - Préstamos: app/prestamos.md

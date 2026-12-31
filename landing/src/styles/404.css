@@ -1,0 +1,35 @@
+/* Error page (404.html): static, without JavaScript. */
+.error {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--gutter);
+}
+
+.error-card {
+  display: grid;
+  gap: var(--s5);
+  width: 100%;
+  max-width: 42rem;
+  padding: clamp(1.5rem, 6vw, 3.5rem);
+  border-radius: var(--forma-xl);
+  background: var(--md-surface-container);
+}
+
+.error-card h1 {
+  font-size: var(--texto-headline);
+}
+
+.error-card p {
+  color: var(--md-on-surface-variant);
+}
+
+.error-marca {
+  width: 3.5rem;
+}
+
+.error-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}

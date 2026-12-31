@@ -1,0 +1,5 @@
+/* Every global style, in order. Loaded by the landing (index.html) and by the error page (404.html). */
+@import '@fontsource-variable/roboto/wght.css';
+@import './tokens.css';
+@import './base.css';
+@import './motion.css';

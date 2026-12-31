@@ -71,6 +71,13 @@
   }
 }
 
+/* A progress wave grows from zero to its `--avance` (WavyProgress.vue). */
+@keyframes avance {
+  from {
+    --avance: 0;
+  }
+}
+
 /* Theme toggle: the new theme grows as a circle from the toggle (View Transitions). */
 @keyframes theme-reveal {
   from {

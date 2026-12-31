@@ -1,105 +1,58 @@
 /*
- * Tema de la guía con el sistema de diseño de la app (el mismo que landing/src/styles/tokens.css):
- * grises puros, ámbar como único acento, radios de la app, Inter para el texto, Space Grotesk para títulos de producto
- * e Instrument Serif para los titulares. Las fuentes se sirven desde la propia guía (licencias en assets/fonts).
+ * Tema de la guía con el sistema de diseño de la app (Material 3 Expressive). Los valores de color, tipografía, formas y
+ * movimiento están en tokens.css, el mismo archivo que usa la landing (enlace simbólico a landing/src/styles/tokens.css);
+ * aquí solo se asignan a las variables de Material for MkDocs. Roboto se sirve desde la propia guía (licencia en assets/fonts).
  */
 @font-face {
-  font-family: "Inter Variable";
+  font-family: "Roboto Variable";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
-}
-@font-face {
-  font-family: "Space Grotesk Variable";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
-}
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+  src: url("../assets/fonts/roboto-latin-wght-normal.woff2") format("woff2-variations");
 }
 
 :root {
-  --md-text-font: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --md-text-font: var(--fuente-texto);
   --md-code-font: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --cuenca-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --cuenca-ui: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --cuenca-radio-md: 16px;
-  --cuenca-radio-lg: 20px;
-  --cuenca-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --cuenca-dur-2: 180ms;
-  --cuenca-dur-3: 240ms;
 }
 
-/* La cabecera usa la superficie oscura de los encabezados de la app en ambos modos; por eso el logo usa los colores de la marca para fondo oscuro. */
+/* El tema elegido en la guía manda sobre el del sistema: los tokens siguen a `color-scheme`. */
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #111111;
-  --md-primary-fg-color--light: #333333;
-  --md-primary-fg-color--dark: #111111;
-  --md-primary-bg-color: #fafafa;
-  --md-primary-bg-color--light: #a1a1a1;
-  --md-default-bg-color: #fafafa;
-  --md-default-fg-color: #111111;
-  --md-default-fg-color--light: #555555;
-  --md-default-fg-color--lighter: #bdbdbd;
-  --md-default-fg-color--lightest: #e4e4e4;
-  --md-accent-fg-color: #935400;
-  --md-accent-fg-color--transparent: rgba(184, 119, 10, 0.12);
-  --md-typeset-color: #111111;
-  --md-typeset-a-color: #111111;
-  --md-code-bg-color: #f1f1f1;
-  --md-code-fg-color: #111111;
-  --md-footer-bg-color: #111111;
-  --md-footer-bg-color--dark: #0a0a0a;
-  --cuenca-superficie: #ffffff;
-  --cuenca-hundida: #f1f1f1;
-  --cuenca-ambar: #935400;
-  --cuenca-ambar-relleno: #b8770a;
-  --cuenca-ambar-suave: #f6ead4;
+  color-scheme: light;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-hue: 0;
-  --md-primary-fg-color: #171717;
-  --md-primary-fg-color--light: #262626;
-  --md-primary-fg-color--dark: #0a0a0a;
-  --md-primary-bg-color: #ededed;
-  --md-primary-bg-color--light: #8a8a8a;
-  --md-default-bg-color: #0a0a0a;
-  --md-default-bg-color--light: rgba(10, 10, 10, 0.54);
-  --md-default-fg-color: #ededed;
-  --md-default-fg-color--light: #a1a1a1;
-  --md-default-fg-color--lighter: #6b6b6b;
-  --md-default-fg-color--lightest: #262626;
-  --md-accent-fg-color: #f0b34b;
-  --md-accent-fg-color--transparent: rgba(240, 179, 75, 0.13);
-  --md-typeset-color: #ededed;
-  --md-typeset-a-color: #ededed;
-  --md-code-bg-color: #141414;
-  --md-code-fg-color: #ededed;
-  --md-footer-bg-color: #141414;
-  --md-footer-bg-color--dark: #050505;
-  --md-footer-fg-color: #ededed;
-  --md-footer-fg-color--light: #a1a1a1;
-  --md-footer-fg-color--lighter: #a1a1a1;
-  --cuenca-superficie: #141414;
-  --cuenca-hundida: #050505;
-  --cuenca-ambar: #f0b34b;
-  --cuenca-ambar-relleno: #e9a93a;
-  --cuenca-ambar-suave: rgba(240, 179, 75, 0.13);
+  color-scheme: dark;
+}
+
+/* Material usa `primary-fg` como fondo de la cabecera y `primary-bg` como su texto. */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--md-surface-container);
+  --md-primary-fg-color--light: var(--md-surface-container-high);
+  --md-primary-fg-color--dark: var(--md-surface-container);
+  --md-primary-bg-color: var(--md-on-surface);
+  --md-primary-bg-color--light: var(--md-on-surface-variant);
+  --md-default-bg-color: var(--md-surface);
+  --md-default-bg-color--light: color-mix(in srgb, var(--md-surface) 54%, transparent);
+  --md-default-fg-color: var(--md-on-surface);
+  --md-default-fg-color--light: var(--md-on-surface-variant);
+  --md-default-fg-color--lighter: var(--md-outline);
+  --md-default-fg-color--lightest: var(--md-outline-variant);
+  --md-accent-fg-color: var(--md-primary);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--md-primary) 12%, transparent);
+  --md-accent-bg-color: var(--md-on-primary);
+  --md-typeset-color: var(--md-on-surface);
+  --md-typeset-a-color: var(--md-primary);
+  --md-code-bg-color: var(--md-surface-container);
+  --md-code-fg-color: var(--md-on-surface);
+  /* El color de los números de Material no llega a AA sobre esta superficie. */
+  --md-code-hl-number-color: var(--md-primary);
+  --md-footer-bg-color: var(--md-surface-container);
+  --md-footer-bg-color--dark: var(--md-surface-container-high);
+  --md-footer-fg-color: var(--md-on-surface);
+  --md-footer-fg-color--light: var(--md-on-surface-variant);
+  --md-footer-fg-color--lighter: var(--md-on-surface-variant);
 }
 
 /* Transición suave entre páginas de la guía y desde la página principal (solo en navegadores con soporte). */
@@ -109,124 +62,159 @@
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: var(--cuenca-dur-3);
+  animation-duration: var(--dur-3);
 }
 
 /* Cabecera y pestañas */
-.md-header__button.md-logo img {
-  height: 1.6rem;
+.md-header__button.md-logo svg,
+.md-nav__title .md-logo svg {
+  height: 1.3rem;
   width: auto;
 }
 
+.md-header--shadow {
+  box-shadow: none;
+}
+
+.md-header--shadow:not(.md-header--lifted) {
+  background-color: var(--md-surface-container-high);
+}
+
+.md-tabs__link--active,
+.md-tabs__item--active .md-tabs__link {
+  color: var(--md-primary);
+  opacity: 1;
+}
+
 .md-header__title {
-  font-family: var(--cuenca-ui);
-  font-weight: 600;
+  font-weight: var(--peso-titulo);
   letter-spacing: -0.02em;
 }
 
 .md-tabs__link {
-  font-family: var(--cuenca-ui);
-  font-weight: 500;
-  transition: opacity var(--cuenca-dur-2) var(--cuenca-ease-out), color var(--cuenca-dur-2) var(--cuenca-ease-out);
+  font-weight: var(--peso-medio);
+  transition: opacity var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
 }
 
 .md-search__form {
-  border-radius: 999px;
+  background-color: var(--md-surface-container-highest);
+  border-radius: var(--forma-completa);
 }
 
-/* Titulares: la voz editorial del sitio. */
+/* Titulares: Roboto en negrita, como los de la landing. */
 .md-typeset h1,
 .md-typeset h2 {
-  font-family: var(--cuenca-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+  font-weight: var(--peso-negrita);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .md-typeset h1 {
   color: var(--md-typeset-color);
-  font-size: 2.6em;
+  font-size: 2.25em;
 }
 
 .md-typeset h2 {
-  font-size: 1.85em;
+  font-size: 1.5em;
 }
 
 .md-typeset h3,
 .md-typeset h4 {
-  font-family: var(--cuenca-ui);
-  font-weight: 600;
+  font-weight: var(--peso-titulo);
   letter-spacing: -0.01em;
 }
 
 .cuenca-lema {
   margin-top: -0.5rem;
-  font-family: var(--cuenca-display);
-  font-size: 1.75rem;
-  line-height: 1.2;
+  color: var(--md-on-surface-variant);
+  font-size: 1.2rem;
+  font-weight: var(--peso-medio);
+  line-height: 1.3;
 }
 
-/* Los enlaces del texto se distinguen también sin depender del color: subrayado ámbar. */
+/* Los enlaces del texto se distinguen también sin depender del color: subrayado. */
 .md-typeset a:not(.headerlink):not(.md-button):not(.tabbed-labels a) {
   text-decoration: underline;
-  text-decoration-color: var(--cuenca-ambar-relleno);
+  text-decoration-color: var(--md-primary);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.18em;
-  transition: color var(--cuenca-dur-2) var(--cuenca-ease-out);
+  transition: color var(--dur-2) var(--ease-out);
 }
 
 .md-typeset a:not(.headerlink):not(.md-button):not(.tabbed-labels a):hover {
-  color: var(--cuenca-ambar);
+  color: var(--md-primary);
 }
 
 /* Navegación lateral: el apartado activo como una píldora, como en la app. */
 .md-nav__link {
-  transition: color var(--cuenca-dur-2) var(--cuenca-ease-out);
+  transition: color var(--dur-2) var(--ease-out);
 }
 
-.md-nav__link--active {
-  font-weight: 600;
+.md-nav__item .md-nav__link--active {
+  color: var(--md-primary);
+  font-weight: var(--peso-titulo);
 }
 
-/* Botones: una acción principal en tinta, en píldora. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .md-nav__item > a.md-nav__link--active {
+    margin-inline: -0.6rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--forma-completa);
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+  }
+}
+
+/* Botones en píldora: el principal, relleno con `primary`; el resto, tonal. */
 .md-typeset .md-button {
-  border-radius: 999px;
-  font-family: var(--cuenca-ui);
-  font-weight: 600;
-  transition:
-    background-color var(--cuenca-dur-2) var(--cuenca-ease-out),
-    transform var(--cuenca-dur-3) var(--cuenca-ease-out);
+  border: 0;
+  border-radius: var(--forma-completa);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-weight: var(--peso-titulo);
+  transition: background-color var(--dur-2) var(--ease-out);
 }
 
-.md-typeset .md-button:hover {
-  transform: translateY(-2px);
+.md-typeset .md-button--primary {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
 }
 
-/* Avisos: tarjeta redondeada con borde suave; el tipo se distingue por el ícono, no por una franja de color. */
+.md-typeset .md-button:is(:hover, :focus) {
+  background: color-mix(in srgb, var(--md-on-secondary-container) var(--capa-hover), var(--md-secondary-container));
+  color: var(--md-on-secondary-container);
+}
+
+.md-typeset .md-button--primary:is(:hover, :focus) {
+  background: color-mix(in srgb, var(--md-on-primary) var(--capa-hover), var(--md-primary));
+  color: var(--md-on-primary);
+}
+
+/* Avisos: superficie tonal redondeada; el tipo se distingue por el ícono, no por una franja de color. */
 .md-typeset .admonition,
 .md-typeset details {
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: var(--cuenca-radio-md);
-  background: var(--cuenca-superficie);
+  border: 0;
+  border-radius: var(--forma-lg-ampliada);
+  background: var(--md-surface-container-low);
   box-shadow: none;
   font-size: 0.72rem;
 }
 
-.md-typeset .admonition-title,
-.md-typeset summary {
-  border-radius: var(--cuenca-radio-md) var(--cuenca-radio-md) 0 0;
+/* El hijo directo iguala la especificidad de los colores que Material da a cada tipo de aviso. */
+.md-typeset .admonition > .admonition-title,
+.md-typeset details > summary {
+  border-radius: var(--forma-lg-ampliada) var(--forma-lg-ampliada) 0 0;
   background: transparent;
-  font-family: var(--cuenca-ui);
-  font-weight: 600;
+  font-weight: var(--peso-titulo);
 }
 
 .md-typeset details:not([open]) > summary {
-  border-radius: var(--cuenca-radio-md);
+  border-radius: var(--forma-lg-ampliada);
 }
 
-.md-typeset .admonition-title::before,
-.md-typeset summary::before {
-  background-color: var(--cuenca-ambar);
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details > summary::before {
+  background-color: var(--md-primary);
 }
 
 .md-typeset .admonition-title::after,
@@ -234,46 +222,40 @@
   color: var(--md-default-fg-color--light);
 }
 
-/* Tarjetas de la portada: radios de la app y un leve ascenso al pasar el cursor. */
-.md-typeset .grid.cards > ul > li {
-  border-radius: var(--cuenca-radio-lg);
-  background: var(--cuenca-superficie);
-  transition:
-    border-color var(--cuenca-dur-2) var(--cuenca-ease-out),
-    box-shadow var(--cuenca-dur-3) var(--cuenca-ease-out),
-    transform var(--cuenca-dur-3) var(--cuenca-ease-out);
-}
-
+/* Tarjetas de la portada, como las de la app: sombra suave en claro y borde fino en oscuro. */
+.md-typeset .grid.cards > ul > li,
 .md-typeset .grid.cards > ul > li:hover {
-  border-color: var(--md-default-fg-color--lighter);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  transform: translateY(-2px);
+  border: var(--borde-tarjeta);
+  border-radius: var(--forma-xl);
+  background: var(--md-surface-container-lowest);
+  box-shadow: var(--sombra-tarjeta);
 }
 
-/* Código: superficie hundida con los radios de la app. */
+/* Código: superficie tonal con los radios de la app. */
 .md-typeset code {
-  border-radius: 6px;
+  border-radius: var(--forma-xs);
 }
 
 .md-typeset pre > code {
-  border-radius: var(--cuenca-radio-md);
+  border-radius: var(--forma-lg);
 }
 
-/* Tablas: tarjeta con borde suave. */
+/* Tablas: la misma tarjeta. */
 .md-typeset__table table:not([class]) {
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: var(--cuenca-radio-md);
-  box-shadow: none;
+  border: var(--borde-tarjeta);
+  border-radius: var(--forma-lg);
+  background: var(--md-surface-container-lowest);
+  box-shadow: var(--sombra-tarjeta);
 }
 
 .md-typeset table:not([class]) th {
-  font-family: var(--cuenca-ui);
+  background: var(--md-surface-container);
 }
 
 /* Entrada corta del contenido al cargar cada página (solo CSS; con movimiento reducido no hay animación). */
 @media (prefers-reduced-motion: no-preference) {
   .md-content__inner {
-    animation: cuenca-entrada 500ms var(--cuenca-ease-out) both;
+    animation: cuenca-entrada 500ms var(--ease-out) both;
   }
 
   @keyframes cuenca-entrada {
@@ -289,11 +271,6 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-  }
-
-  .md-typeset .md-button:hover,
-  .md-typeset .grid.cards > ul > li:hover {
-    transform: none;
   }
 }
 
@@ -312,7 +289,7 @@
   height: auto;
   aspect-ratio: 9 / 20;
   border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: var(--cuenca-radio-lg);
+  border-radius: var(--forma-lg-ampliada);
   background: var(--md-default-fg-color--lightest);
 }
 
@@ -326,12 +303,11 @@
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 0.6em 1.2em;
-  border-radius: 999px;
-  background: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
+  border-radius: var(--forma-completa);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
   font: inherit;
-  font-family: var(--cuenca-ui);
-  font-weight: 600;
+  font-weight: var(--peso-titulo);
   cursor: pointer;
 }
 

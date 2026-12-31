@@ -55,6 +55,10 @@ markdown_extensions:
   - toc:
       permalink: true
 
+# Genera stylesheets/tokens.css a partir de los tokens de la landing.
+hooks:
+  - hooks/tokens.py
+
 extra_css:
   - stylesheets/tokens.css
   - stylesheets/marca.css

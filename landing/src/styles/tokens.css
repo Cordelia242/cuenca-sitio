@@ -1,6 +1,6 @@
 /*
- * Design tokens of the site: the single file with colour values, shared by the landing and the guide (guia/docs/stylesheets/tokens.css
- * is a symlink to this file). Components consume only these variables.
+ * Design tokens of the site: the single file with colour values, shared by the landing and the guide (guia/hooks/tokens.py
+ * builds the guide's copy from this file). Components consume only these variables.
  *
  * Source of truth: the app (repository `cuenca`, Material 3 Expressive). Names match its web tokens.
  * - Colour roles: `generarPaleta(estiloPorId(ESTILO_POR_DEFECTO), oscuro)` in packages/core/src/compartido/apariencia, the «ambar»
@@ -8,7 +8,7 @@
  * - Type, shape, spacing and elevation: cuenca/src/compartido/ui/tokens.ts and web/src/compartido/diseno/tokens.css.
  *
  * Theme: every role is `light-dark(light, dark)` and follows `color-scheme`: the system's by default, or the one chosen with the
- * toggle, which sets `data-theme` on <html>. The guide sets it from Material's `data-md-color-scheme`.
+ * toggle, which sets `data-theme` on <html>. In the guide, Material's `data-md-color-scheme` picks the values.
  */
 
 :root {

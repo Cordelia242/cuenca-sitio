@@ -1,6 +1,6 @@
 /*
  * Tema de la guía con el sistema de diseño de la app (Material 3 Expressive). Los valores de color, tipografía, formas y
- * movimiento están en tokens.css, el mismo archivo que usa la landing (enlace simbólico a landing/src/styles/tokens.css);
+ * movimiento están en tokens.css, que guia/hooks/tokens.py genera desde los de la landing (landing/src/styles/tokens.css);
  * aquí solo se asignan a las variables de Material for MkDocs. Roboto se sirve desde la propia guía (licencia en assets/fonts).
  */
 @font-face {
@@ -16,7 +16,7 @@
   --md-code-font: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
-/* El tema elegido en la guía manda sobre el del sistema: los tokens siguen a `color-scheme`. */
+/* El tema elegido en la guía manda sobre el del sistema también en los controles del navegador. */
 [data-md-color-scheme="default"] {
   color-scheme: light;
 }

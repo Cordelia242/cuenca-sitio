@@ -2,15 +2,15 @@
 import AppIcon from './AppIcon.vue'
 import type { IconName } from './icons'
 
-// Recreation of the app's shell: status bar, centred title, content and the bottom tab bar.
-// Sized in em, so `font-size` on the frame scales the whole screen. Decorative: callers give it an accessible name.
-defineProps<{ title: string; tab: 'inicio' | 'planes' | 'movimientos' }>()
+// Recreation of the app's shell: status bar, header of each screen (`top` slot), content and the bottom navigation bar.
+// Every measure is in `--dp`, the app's own unit, so `--phone-fs` (16 dp) scales the whole screen. Decorative: callers name it.
+defineProps<{ tab: 'inicio' | 'planes' | 'movimientos'; fab?: boolean }>()
 
 const tabs: { id: string; label: string; icon: IconName }[] = [
-  { id: 'inicio', label: 'Inicio', icon: 'tabHome' },
-  { id: 'planes', label: 'Planes', icon: 'tabPlan' },
-  { id: 'movimientos', label: 'Movimientos', icon: 'tabList' },
-  { id: 'mas', label: 'Más', icon: 'tabMore' },
+  { id: 'inicio', label: 'Inicio', icon: 'home' },
+  { id: 'planes', label: 'Planes', icon: 'pie' },
+  { id: 'movimientos', label: 'Movimientos', icon: 'list' },
+  { id: 'mas', label: 'Más', icon: 'more' },
 ]
 </script>
 
@@ -18,125 +18,130 @@ const tabs: { id: string; label: string; icon: IconName }[] = [
   <div class="phone" aria-hidden="true">
     <div class="status">
       <span class="num">10:00</span>
-      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="battery"></span>
     </div>
     <div class="top">
-      <span class="title">{{ title }}</span>
-      <span class="eye"><AppIcon name="eye" /></span>
+      <slot name="top" />
     </div>
     <div class="screen">
       <slot />
+      <span v-if="fab" class="fab"><AppIcon name="plus" /></span>
     </div>
-    <nav class="tabs">
+    <div class="tabs">
       <span v-for="t in tabs" :key="t.id" class="tab" :class="{ on: t.id === tab }">
-        <AppIcon :name="t.icon" />
+        <span class="indicator"><AppIcon :name="t.icon" /></span>
         {{ t.label }}
       </span>
-    </nav>
+    </div>
   </div>
 </template>
 
 <style scoped>
 .phone {
+  --dp: calc(var(--phone-fs, 14px) / 16);
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 22em;
-  height: 44em;
+  box-sizing: content-box;
+  width: calc(360 * var(--dp));
+  height: calc(764 * var(--dp));
   overflow: hidden;
-  border: 0.5em solid var(--header-surface);
-  border-radius: 3em;
-  background: var(--bg);
-  /* The outer ring separates the dark frame from a dark page. */
-  box-shadow:
-    0 0 0 1px var(--line-strong),
-    var(--shadow-float);
-  font-family: var(--font-body);
-  font-size: var(--phone-fs, 14px);
-  line-height: 1.35;
+  border: calc(9 * var(--dp)) solid var(--marco-telefono);
+  border-radius: calc(50 * var(--dp));
+  background: var(--md-surface);
+  box-shadow: var(--sombra-telefono);
+  color: var(--md-on-surface);
+  font-size: calc(14 * var(--dp));
+  line-height: 1.4;
+  text-align: left;
   user-select: none;
 }
 
 .status {
   display: flex;
-  justify-content: space-between;
-  padding: 0.9em 1.6em 0;
-  color: var(--ink-2);
-  font-size: 0.8em;
-}
-
-.dots {
-  display: flex;
-  gap: 0.3em;
   align-items: center;
+  justify-content: space-between;
+  padding: calc(12 * var(--dp)) calc(26 * var(--dp)) 0;
+  font-size: calc(12 * var(--dp));
+  font-weight: var(--peso-medio);
 }
 
-.dots i {
-  width: 0.55em;
-  height: 0.55em;
-  border-radius: 50%;
+.battery {
+  width: calc(20 * var(--dp));
+  height: calc(10 * var(--dp));
+  border-radius: calc(3 * var(--dp));
   background: currentColor;
 }
 
 .top {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding: 0.9em 1.2em 0.4em;
-}
-
-.title {
-  font-family: var(--font-ui);
-  font-size: 1.15em;
-  font-weight: 600;
-}
-
-.eye {
-  position: absolute;
-  right: 1.1em;
-  display: grid;
-  place-items: center;
-  width: 2.2em;
-  height: 2.2em;
-  border-radius: 50%;
-  background: var(--soft);
-}
-
-.eye svg {
-  width: 1.1em;
+  display: flex;
+  align-items: center;
+  min-height: calc(56 * var(--dp));
+  padding: calc(8 * var(--dp)) calc(12 * var(--dp)) 0;
 }
 
 .screen {
   position: relative;
   flex: 1;
   min-height: 0;
-  padding: 0 1.1em;
+  padding: 0 calc(12 * var(--dp));
   overflow: hidden;
+}
+
+.fab {
+  position: absolute;
+  right: calc(16 * var(--dp));
+  bottom: calc(16 * var(--dp));
+  display: grid;
+  place-items: center;
+  width: calc(64 * var(--dp));
+  height: calc(64 * var(--dp));
+  border-radius: calc(20 * var(--dp));
+  background: var(--md-primary-container);
+  box-shadow: var(--sombra-elevada);
+  color: var(--md-on-primary-container);
+}
+
+.fab svg {
+  width: calc(28 * var(--dp));
 }
 
 .tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 0.6em 0.4em 1.1em;
-  border-top: 1px solid var(--line);
-  background: var(--bg);
+  padding: calc(10 * var(--dp)) calc(8 * var(--dp)) calc(18 * var(--dp));
+  background: var(--md-surface-container);
 }
 
 .tab {
   display: grid;
   justify-items: center;
-  gap: 0.2em;
-  color: var(--muted);
-  font-size: 0.72em;
+  gap: calc(4 * var(--dp));
+  color: var(--md-on-surface-variant);
+  font-size: calc(12 * var(--dp));
+  font-weight: var(--peso-medio);
+  line-height: calc(16 * var(--dp));
 }
 
-.tab svg {
-  width: 1.7em;
-  height: 1.7em;
+.indicator {
+  display: grid;
+  place-items: center;
+  width: calc(56 * var(--dp));
+  height: calc(32 * var(--dp));
+  border-radius: var(--forma-completa);
+}
+
+.indicator svg {
+  width: calc(24 * var(--dp));
 }
 
 .tab.on {
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--md-on-surface);
+  font-weight: var(--peso-negrita);
+}
+
+.on .indicator {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
 </style>

@@ -3,6 +3,8 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import PhoneFrame from './mock/PhoneFrame.vue'
 import AppRow from './mock/AppRow.vue'
 import AppIcon from './mock/AppIcon.vue'
+import ShapeIcon from './mock/ShapeIcon.vue'
+import WavyProgress from './mock/WavyProgress.vue'
 import { formatBs, useCountUp } from '../composables/useCountUp'
 import { prefersReducedMotion } from '../composables/useInView'
 import { appUrl, guideUrl } from '../links'
@@ -38,18 +40,18 @@ onBeforeUnmount(() => window.clearTimeout(timer))
           <template v-for="(word, i) in headline" :key="word">
             <span class="word enter" :style="{ '--d': 80 + i * 60 }">{{ word }}</span>{{ ' ' }}
           </template>
-          <span class="word enter" :style="{ '--d': 80 + headline.length * 60 }"><em>cauce</em>.</span>
+          <span class="word enter" :style="{ '--d': 80 + headline.length * 60 }"><span class="cauce"><em>cauce</em><svg viewBox="0 0 200 14" aria-hidden="true"><path pathLength="1" d="M4 7C13-1 19-1 28 7s15 8 24 0 15-8 24 0 15 8 24 0 15-8 24 0 15 8 24 0 15-8 24 0 15 8 24 0" /></svg></span>.</span>
         </h1>
         <p class="lede enter" style="--d: 520">
           Dale un trabajo a cada boliviano: decide a dónde va tu dinero antes de gastarlo y ten claro, en todo momento,
           cuánto te queda para lo que importa.
         </p>
         <div class="ctas enter" style="--d: 620">
-          <a class="btn btn-primary" :href="appUrl">
+          <a class="btn btn-filled" :href="appUrl">
             Abrir Cuenca
             <AppIcon class="arrow" name="arrowRight" />
           </a>
-          <a class="btn btn-secondary" :href="guideUrl">Lee la guía</a>
+          <a class="btn btn-outlined" :href="guideUrl">Lee la guía</a>
         </div>
         <p class="note enter" style="--d: 700">
           App para Android y cliente web para computadora. <a href="#planes">Mira los planes</a>.
@@ -61,36 +63,44 @@ onBeforeUnmount(() => window.clearTimeout(timer))
           class="stage"
           :class="{ play }"
           role="img"
-          aria-label="Ejemplo ilustrativo de la pantalla Inicio de Cuenca: Disponible para asignar Bs 1.050,00, una línea de saldo, los botones Registrar y Asignar, y los movimientos recientes Almuerzo, Sueldo y Taxi."
+          aria-label="Ejemplo ilustrativo de la pantalla Inicio de Cuenca: Bs 1.050,00 sin plan todavía con el botón Repartir en presupuestos, lo gastado este mes de lo planeado, y los movimientos recientes Almuerzo, Sueldo y Taxi."
         >
-          <PhoneFrame title="Personal" tab="inicio">
+          <svg class="burst" aria-hidden="true"><use href="#forma-estallido" /></svg>
+          <PhoneFrame tab="inicio" fab>
+            <template #top>
+              <span class="space">Personal<AppIcon name="chevronDown" /></span>
+              <span class="action"><AppIcon name="bell" /></span>
+              <span class="action"><AppIcon name="eye" /></span>
+            </template>
             <div class="home">
-              <p class="avail-label">Disponible para asignar</p>
-              <p class="avail num">{{ formatBs(available.value.value) }}</p>
-              <svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
-                <path pathLength="1" d="M2 74 C40 48 60 38 90 38 L190 38 C230 38 240 18 268 12 L298 6" />
-                <circle cx="298" cy="6" r="4" />
-              </svg>
-              <div class="actions">
-                <span class="a primary"><AppIcon name="plus" />Registrar</span>
-                <span class="a"><AppIcon name="arrowDown" />Asignar</span>
+              <div class="balance">
+                <svg class="balance-burst" aria-hidden="true"><use href="#forma-estallido" /></svg>
+                <p class="balance-label">Sin plan todavía</p>
+                <p class="balance-amount num">{{ formatBs(available.value.value) }}</p>
+                <span class="balance-action">Repartir en presupuestos</span>
               </div>
-              <p class="list-title">Movimientos recientes</p>
-              <div class="list card" :class="{ pending }">
-                <AppRow class="new" icon="box" tone="yellow" title="Almuerzo" subtitle="Comida · Hoy" amount="−Bs 38,00" account="Billetera" />
-                <AppRow class="rest" icon="arrowUp" tone="green" title="Sueldo" subtitle="Ingreso · Hoy" amount="+Bs 4.800,00" account="Banco" income />
-                <AppRow class="rest" icon="truck" tone="yellow" title="Taxi" subtitle="Transporte · Ayer" amount="−Bs 25,00" account="Billetera" />
+              <p class="heading">Este mes</p>
+              <div class="month">
+                <p class="month-line"><span>Gastado de lo planeado</span><span class="month-day">día 12 de 30</span></p>
+                <p class="month-line num"><span><strong>Bs 1.500,00</strong> de Bs 3.750,00</span></p>
+                <WavyProgress class="month-bar" :value="0.4" />
+                <p class="pace">Vas al ritmo esperado</p>
+              </div>
+              <p class="heading">Recientes</p>
+              <div class="segmentada recent" :class="{ pending }">
+                <AppRow class="new" icon="utensils" shape="galleta" tone="amarillo" title="Almuerzo" subtitle="Hoy · Billetera" amount="−Bs 38,00" />
+                <AppRow class="rest" icon="arrowDownLeft" shape="trebol" tone="verde" title="Sueldo" subtitle="Hoy · Banco" amount="+Bs 4.800,00" income />
+                <AppRow class="rest" icon="car" shape="circulo" tone="azul" title="Taxi" subtitle="Ayer · Billetera" amount="−Bs 25,00" />
               </div>
             </div>
           </PhoneFrame>
 
-          <div class="float card parallax" aria-hidden="true">
-            <span class="tile violet"><AppIcon name="home" /></span>
+          <div class="float parallax tono-violeta" aria-hidden="true">
+            <ShapeIcon class="float-icon" icon="key" tone="violeta" />
             <span class="float-text">
-              <span class="float-title">Alquiler</span>
-              <span class="bar"><i></i></span>
+              <span class="float-title"><span>Alquiler</span><span class="num">Bs 1.500</span></span>
+              <WavyProgress class="float-bar" :value="1" />
             </span>
-            <span class="num float-amount">Bs 1.500</span>
           </div>
         </div>
         <figcaption>Ejemplo ilustrativo</figcaption>
@@ -101,13 +111,14 @@ onBeforeUnmount(() => window.clearTimeout(timer))
 
 <style scoped>
 .hero {
+  overflow: clip;
   padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem);
 }
 
 .grid {
   display: grid;
   align-items: center;
-  gap: clamp(3rem, 6vw, 5rem);
+  gap: clamp(4.5rem, 12vw, 6rem);
 }
 
 @media (min-width: 960px) {
@@ -126,6 +137,27 @@ onBeforeUnmount(() => window.clearTimeout(timer))
   display: inline-block;
 }
 
+/* The wave of the app's progress bars, drawn as the current under «cauce». */
+.cauce {
+  position: relative;
+  display: inline-block;
+}
+
+.cauce svg {
+  position: absolute;
+  top: 96%;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.cauce path {
+  fill: none;
+  stroke: var(--md-primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
 .ctas {
   display: flex;
   flex-wrap: wrap;
@@ -134,12 +166,13 @@ onBeforeUnmount(() => window.clearTimeout(timer))
 }
 
 .note {
-  color: var(--muted);
-  font-size: 0.95rem;
+  color: var(--md-on-surface-variant);
+  font-size: var(--texto-body-md);
 }
 
 .note a {
-  color: var(--ink);
+  color: var(--md-primary);
+  font-weight: var(--peso-medio);
   text-underline-offset: 3px;
 }
 
@@ -149,9 +182,10 @@ onBeforeUnmount(() => window.clearTimeout(timer))
 }
 
 .visual figcaption {
+  position: relative;
   margin-top: var(--s5);
-  color: var(--muted);
-  font-size: var(--text-sm);
+  color: var(--md-on-surface-variant);
+  font-size: var(--texto-label-lg);
   text-align: center;
 }
 
@@ -160,103 +194,169 @@ onBeforeUnmount(() => window.clearTimeout(timer))
   position: relative;
 }
 
+/* Large burst behind the phone, the decoration of the app's main card at page scale. */
+.burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 178%;
+  max-width: none;
+  aspect-ratio: 1;
+  fill: var(--md-primary-container);
+  transform: translate(-50%, -50%);
+}
+
+/* Header of Inicio: space selector, notifications and hide amounts. */
+.space {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4 * var(--dp));
+  height: calc(40 * var(--dp));
+  margin-right: auto;
+  padding: 0 calc(10 * var(--dp)) 0 calc(16 * var(--dp));
+  border-radius: var(--forma-completa);
+  background: var(--md-surface-container-high);
+  font-size: calc(15 * var(--dp));
+  font-weight: var(--peso-titulo);
+}
+
+.space svg,
+.action svg {
+  width: calc(22 * var(--dp));
+}
+
+.action {
+  display: grid;
+  place-items: center;
+  width: calc(44 * var(--dp));
+  color: var(--md-on-surface-variant);
+}
+
 .home {
-  display: grid;
-  gap: 0.2em;
-  padding-top: 1.4em;
-  text-align: center;
+  padding-top: calc(12 * var(--dp));
 }
 
-.avail-label {
-  color: var(--ink-2);
-  font-size: 0.95em;
+.balance {
+  position: relative;
+  padding: calc(20 * var(--dp));
+  overflow: hidden;
+  border-radius: calc(28 * var(--dp));
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
 }
 
-.avail {
-  font-size: 2.6em;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+.balance-burst {
+  position: absolute;
+  top: calc(-66 * var(--dp));
+  right: calc(-48 * var(--dp));
+  width: calc(148 * var(--dp));
+  height: calc(148 * var(--dp));
+  fill: var(--md-primary);
+  opacity: 0.13;
 }
 
-.spark {
-  width: 100%;
-  height: 4.6em;
-  margin-block: 0.4em 0.6em;
-  overflow: visible;
+.balance-label {
+  font-weight: var(--peso-medio);
 }
 
-.spark path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
+.balance-amount {
+  font-size: calc(45 * var(--dp));
+  font-weight: var(--peso-negrita);
+  line-height: calc(56 * var(--dp));
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
-.spark circle {
-  fill: var(--bg);
-  stroke: var(--ink);
-  stroke-width: 2.5;
-  vector-effect: non-scaling-stroke;
+.balance-action {
+  display: inline-flex;
+  align-items: center;
+  height: calc(48 * var(--dp));
+  margin-top: calc(14 * var(--dp));
+  padding: 0 calc(18 * var(--dp));
+  border-radius: var(--forma-completa);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-weight: var(--peso-titulo);
 }
 
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.7em;
+.heading {
+  padding: calc(18 * var(--dp)) calc(4 * var(--dp)) calc(8 * var(--dp));
+  color: var(--md-on-surface-variant);
+  font-size: calc(12 * var(--dp));
+  font-weight: var(--peso-titulo);
+  line-height: calc(16 * var(--dp));
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-.a {
+.month {
+  padding: calc(18 * var(--dp)) calc(20 * var(--dp));
+  border-radius: calc(20 * var(--dp));
+  background: var(--md-surface-container);
+}
+
+.month-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--md-on-surface-variant);
+  font-weight: var(--peso-medio);
+}
+
+.month-line.num {
+  font-weight: var(--peso-normal);
+}
+
+.month-day {
+  font-size: calc(12 * var(--dp));
+}
+
+.month strong {
+  color: var(--md-on-surface);
+  font-size: calc(22 * var(--dp));
+  font-weight: var(--peso-negrita);
+}
+
+.month-bar {
+  --onda: calc(14 * var(--dp));
+  margin-block: calc(10 * var(--dp));
+  color: var(--md-primary);
+}
+
+.pace {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.4em;
-  height: 3.1em;
-  border-radius: 1.1em;
-  background: var(--soft);
-  font-family: var(--font-ui);
-  font-weight: 600;
+  gap: calc(8 * var(--dp));
 }
 
-.a svg {
-  width: 1.1em;
+.pace::before {
+  width: calc(8 * var(--dp));
+  height: calc(8 * var(--dp));
+  border-radius: 50%;
+  background: var(--ingreso);
+  content: '';
 }
 
-.a.primary {
-  background: var(--primary);
-  color: var(--on-primary);
+.recent > * {
+  --extremo: calc(20 * var(--dp));
 }
 
-.list-title {
-  margin-top: 1.2em;
-  font-family: var(--font-ui);
-  font-weight: 600;
-  text-align: left;
-}
-
-.list {
-  margin-top: 0.4em;
-  overflow: hidden;
-  border-radius: 1.4em;
-  text-align: left;
-}
-
-
-/* Floating budget card from the Plan screen. */
+/* Floating budget from the Planes screen. */
 .float {
   --drift: 24px;
   position: absolute;
-  bottom: 12%;
-  left: -72%;
+  bottom: 13%;
+  left: -50%;
   display: none;
   align-items: center;
-  gap: 0.8rem;
+  gap: var(--s3);
   width: 15.5rem;
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-raised);
-  font-size: 0.9rem;
+  padding: var(--s3);
+  border: var(--borde-tarjeta);
+  border-radius: var(--forma-lg-ampliada);
+  background: var(--md-surface-container-lowest);
+  box-shadow: var(--sombra-elevada);
+  font-size: var(--texto-label-lg);
 }
 
 @media (min-width: 1100px) {
@@ -265,67 +365,52 @@ onBeforeUnmount(() => window.clearTimeout(timer))
   }
 }
 
+.float-icon {
+  --lado: 2.5rem;
+}
+
 .float-text {
   display: grid;
   flex: 1;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .float-title {
-  font-family: var(--font-ui);
-  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  font-weight: var(--peso-titulo);
 }
 
-.float-amount {
-  font-weight: 600;
-}
-
-.bar {
-  display: block;
-  height: 0.3rem;
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  background: var(--soft);
-}
-
-.bar i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--tile-violet);
-  transform-origin: left;
+.float-bar {
+  color: var(--tono-tinta);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .play .spark path {
+  .cauce path {
     stroke-dasharray: 1;
-    animation: draw 1.6s var(--ease-out) 700ms both;
+    animation: draw 1.4s var(--ease-in-out) 700ms both;
   }
 
-  .play .spark circle {
-    animation: pop var(--dur-3) var(--ease-out) 2.1s both;
-  }
-
-  .list .new,
-  .list .rest {
+  .recent .new,
+  .recent .rest {
     transition:
       transform 640ms var(--ease-out),
       opacity var(--dur-3) var(--ease-out) 200ms;
   }
 
-  .list.pending .new {
+  .recent.pending .new {
     opacity: 0;
     transition: none;
   }
 
-  .list.pending .rest {
+  .recent.pending .rest {
     transform: translateY(-100%);
     transition: none;
   }
 
-  .play .bar i {
-    animation: grow 1.2s var(--ease-out) 1.2s both;
+  .play .month-bar,
+  .play .float-bar {
+    animation: avance 1.2s var(--ease-out) 1.2s both;
   }
 
   @keyframes draw {
@@ -336,23 +421,5 @@ onBeforeUnmount(() => window.clearTimeout(timer))
       stroke-dashoffset: 0;
     }
   }
-
-  @keyframes pop {
-    from {
-      opacity: 0;
-      transform: scale(0);
-    }
-  }
-
-  @keyframes grow {
-    from {
-      transform: scaleX(0);
-    }
-  }
-}
-
-.spark circle {
-  transform-box: fill-box;
-  transform-origin: center;
 }
 </style>

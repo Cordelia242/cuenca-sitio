@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 import PhoneFrame from './mock/PhoneFrame.vue'
 import AppRow from './mock/AppRow.vue'
 import AppIcon from './mock/AppIcon.vue'
+import type { IconName } from './mock/icons'
 import { prefersReducedMotion, useInView } from '../composables/useInView'
 
 const desk = ref<HTMLElement | null>(null)
@@ -12,7 +13,12 @@ watch(deskInView, (seen) => {
   if (seen && !prefersReducedMotion()) armed.value = true
 })
 
-const sidebar = ['Inicio', 'Planes', 'Movimientos', 'Reportes', 'Calendario']
+const rail: { label: string; icon: IconName }[] = [
+  { label: 'Inicio', icon: 'home' },
+  { label: 'Planes', icon: 'pie' },
+  { label: 'Movimientos', icon: 'list' },
+  { label: 'Reportes', icon: 'chart' },
+]
 const commands = [
   { label: 'Registrar gasto', keys: 'G' },
   { label: 'Ir a Planes', keys: 'P' },
@@ -30,25 +36,29 @@ const commands = [
       </div>
 
       <div class="cols">
-        <article class="col card" data-reveal>
+        <article class="col" data-reveal>
           <div
             class="art phone-art"
             role="img"
             aria-label="Ilustración de la pantalla Movimientos de la app para Android, con movimientos de hoy y de ayer."
           >
             <div class="phone-clip parallax">
-              <PhoneFrame title="Movimientos" tab="movimientos">
+              <PhoneFrame tab="movimientos" fab>
+                <template #top><span class="title">Movimientos</span></template>
                 <div class="moves">
-                  <span class="search"><AppIcon name="search" />Buscar movimientos</span>
-                  <p class="day"><span>Hoy</span><span class="num">Bs 4.737,00</span></p>
-                  <div class="card group">
-                    <AppRow icon="arrowUp" tone="green" title="Sueldo" subtitle="Ingreso" amount="+Bs 4.800,00" account="Banco" income />
-                    <AppRow icon="box" tone="yellow" title="Almuerzo" subtitle="Comida" amount="−Bs 38,00" account="Billetera" />
-                    <AppRow icon="truck" tone="yellow" title="Taxi" subtitle="Transporte" amount="−Bs 25,00" account="Billetera" />
+                  <div class="tools">
+                    <span class="search"><AppIcon name="search" />Buscar movimientos</span>
+                    <span class="filters"><AppIcon name="sliders" /></span>
+                  </div>
+                  <p class="day"><span>Hoy</span><span class="num">+Bs 4.737,00</span></p>
+                  <div class="group">
+                    <AppRow icon="arrowDownLeft" shape="galleta" tone="verde" title="Sueldo" subtitle="Banco" amount="+Bs 4.800,00" income />
+                    <AppRow icon="utensils" shape="trebol" tone="amarillo" title="Almuerzo" subtitle="Billetera" amount="−Bs 38,00" />
+                    <AppRow icon="car" shape="circulo" tone="azul" title="Taxi" subtitle="Billetera" amount="−Bs 25,00" />
                   </div>
                   <p class="day"><span>Ayer</span><span class="num">−Bs 60,00</span></p>
-                  <div class="card group">
-                    <AppRow icon="home" tone="violet" title="Plomero" subtitle="Mantenimiento del hogar" amount="−Bs 60,00" account="Banco" />
+                  <div class="group">
+                    <AppRow icon="wrench" shape="galleta" tone="violeta" title="Plomero" subtitle="Banco" amount="−Bs 60,00" />
                   </div>
                 </div>
               </PhoneFrame>
@@ -58,24 +68,28 @@ const commands = [
           <p>Registra al momento, incluso sin conexión; atajos en la pantalla de inicio y en tu reloj Wear OS.</p>
         </article>
 
-        <article class="col card" data-reveal style="--i: 1">
+        <article class="col" data-reveal style="--i: 1">
           <div
             ref="desk"
             class="art desk"
             :class="{ armed }"
             role="img"
-            aria-label="Ilustración del cliente web de Cuenca en una computadora, con la barra lateral y la paleta de comandos abierta."
+            aria-label="Ilustración del cliente web de Cuenca en una computadora, con la barra de navegación y la paleta de comandos abierta."
           >
             <div class="window">
               <div class="chrome"><i></i><i></i><i></i></div>
               <div class="app">
-                <aside class="side">
-                  <span class="side-brand">cuenca</span>
-                  <span v-for="(item, i) in sidebar" :key="item" class="side-item" :class="{ on: i === 2 }">{{ item }}</span>
-                </aside>
+                <div class="rail">
+                  <span class="rail-new"><AppIcon name="plus" /></span>
+                  <span v-for="(item, i) in rail" :key="item.label" class="rail-item" :class="{ on: i === 2 }">
+                    <span class="indicator"><AppIcon :name="item.icon" /></span>{{ item.label }}
+                  </span>
+                </div>
                 <div class="main">
                   <span class="main-title">Movimientos</span>
-                  <span v-for="n in 5" :key="n" class="line" :style="{ '--w': `${92 - n * 9}%` }"></span>
+                  <span class="sheet">
+                    <span v-for="n in 5" :key="n" class="line"><i></i><b :style="{ '--w': `${72 - n * 8}%` }"></b></span>
+                  </span>
                 </div>
                 <div class="palette">
                   <span class="palette-input">
@@ -119,11 +133,16 @@ const commands = [
   gap: var(--s3);
   padding: clamp(1.25rem, 3vw, 2rem);
   overflow: hidden;
-  border-radius: var(--radius-xl);
+  border-radius: var(--forma-xl);
+  background: var(--md-surface-container);
+}
+
+.col h3 {
+  font-size: var(--texto-title-lg);
 }
 
 .col p {
-  color: var(--ink-2);
+  color: var(--md-on-surface-variant);
 }
 
 .art {
@@ -132,8 +151,8 @@ const commands = [
   height: clamp(17rem, 34vw, 22rem);
   margin-bottom: var(--s4);
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--sunken);
+  border-radius: var(--forma-lg-ampliada);
+  background: var(--md-primary-container);
 }
 
 /* The phone peeks out of its panel. */
@@ -144,45 +163,73 @@ const commands = [
 
 .phone-clip {
   --drift: 18px;
-  --phone-fs: 11px;
+  --phone-fs: 12px;
 }
 
 .moves {
-  display: grid;
-  gap: 0.6em;
-  padding-top: 0.6em;
+  padding-top: calc(12 * var(--dp));
+}
+
+.title {
+  flex: 1;
+  font-size: calc(22 * var(--dp));
+  font-weight: var(--peso-titulo);
+  text-align: center;
+}
+
+.tools {
+  display: flex;
+  gap: calc(8 * var(--dp));
+}
+
+.search,
+.filters {
+  display: flex;
+  align-items: center;
+  height: calc(48 * var(--dp));
+  border-radius: var(--forma-completa);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
 }
 
 .search {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 0.75em 1em;
-  border-radius: 1em;
-  background: var(--soft);
-  color: var(--muted);
+  flex: 1;
+  gap: calc(10 * var(--dp));
+  padding-inline: calc(16 * var(--dp));
+  font-size: calc(16 * var(--dp));
 }
 
-.search svg {
-  width: 1.1em;
+.filters {
+  justify-content: center;
+  width: calc(48 * var(--dp));
+}
+
+.search svg,
+.filters svg {
+  width: calc(22 * var(--dp));
 }
 
 .day {
   display: flex;
   justify-content: space-between;
-  margin-top: 0.4em;
-  padding-inline: 0.3em;
-  color: var(--ink-2);
-  font-size: 0.9em;
-  font-weight: 600;
+  padding: calc(16 * var(--dp)) calc(12 * var(--dp)) calc(8 * var(--dp));
+  color: var(--md-on-surface-variant);
+  font-size: calc(12 * var(--dp));
+  font-weight: var(--peso-titulo);
 }
 
+/* One surface per day, with hairlines between its movements. */
 .group {
   overflow: hidden;
-  border-radius: 1.2em;
+  border-radius: calc(20 * var(--dp));
+  background: var(--md-surface-container-lowest);
 }
 
-/* Desktop window. */
+.group > * + * {
+  border-top: 1px solid var(--md-outline-variant);
+}
+
+/* Desktop window with the navigation rail of the web client. */
 .desk {
   padding: 1.5rem;
 }
@@ -191,60 +238,80 @@ const commands = [
   width: 100%;
   max-width: 34rem;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  box-shadow: var(--shadow-raised);
-  font-size: 0.78rem;
+  border-radius: var(--forma-lg);
+  background: var(--md-surface-container);
+  box-shadow: var(--sombra-elevada);
+  font-size: var(--texto-label-md);
 }
 
 .chrome {
   display: flex;
   gap: 0.35rem;
-  padding: 0.6rem 0.8rem;
-  border-bottom: 1px solid var(--line);
+  padding: 0.6rem 0.9rem;
 }
 
 .chrome i {
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
-  background: var(--line-strong);
+  background: var(--md-outline-variant);
 }
 
 .app {
   position: relative;
   display: grid;
-  grid-template-columns: 8.5rem 1fr;
-  min-height: 14rem;
+  grid-template-columns: 5rem 1fr;
+  min-height: 16.5rem;
 }
 
-.side {
+.rail {
   display: grid;
   align-content: start;
-  gap: 0.2rem;
-  padding: 0.8rem 0.6rem;
-  border-right: 1px solid var(--line);
-  background: var(--surface);
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0 0.6rem;
 }
 
-.side-brand {
-  margin: 0 0.5rem 0.6rem;
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-  font-weight: 600;
+.rail-new {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 0.2rem;
+  border-radius: var(--forma-md);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
 }
 
-.side-item {
-  padding: 0.35rem 0.5rem;
-  border-radius: 8px;
-  color: var(--muted);
+.rail svg {
+  width: 1.1rem;
 }
 
-.side-item.on {
-  background: var(--soft);
-  color: var(--ink);
-  font-weight: 600;
+.rail-item {
+  display: grid;
+  justify-items: center;
+  color: var(--md-on-surface-variant);
+  font-size: 0.625rem;
+  font-weight: var(--peso-medio);
+  line-height: 1.4;
+}
+
+.indicator {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 1.4rem;
+  border-radius: var(--forma-completa);
+}
+
+.rail-item.on {
+  color: var(--md-on-surface);
+  font-weight: var(--peso-titulo);
+}
+
+.on .indicator {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
 
 .main {
@@ -252,33 +319,54 @@ const commands = [
   align-content: start;
   gap: 0.7rem;
   padding: 0.9rem 1rem;
+  border-top-left-radius: var(--forma-lg-ampliada);
+  background: var(--md-surface);
 }
 
 .main-title {
-  margin-bottom: 0.3rem;
-  font-family: var(--font-ui);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: var(--peso-titulo);
+}
+
+.sheet {
+  display: grid;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: var(--forma-md);
 }
 
 .line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--md-surface-container-lowest);
+}
+
+.line i {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--md-secondary-container);
+}
+
+.line b {
   width: var(--w);
-  height: 0.55rem;
-  border-radius: var(--radius-pill);
-  background: var(--soft);
+  height: 0.5rem;
+  border-radius: var(--forma-completa);
+  background: var(--md-surface-container-highest);
 }
 
 .palette {
   position: absolute;
-  top: 1.6rem;
+  top: 3rem;
   left: 50%;
   display: grid;
   width: min(80%, 19rem);
-  padding: 0.4rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-float);
+  padding: 0.5rem;
+  border-radius: var(--forma-xl);
+  background: var(--md-surface-container-high);
+  box-shadow: var(--sombra-telefono), var(--sombra-elevada);
   transform: translateX(-50%);
 }
 
@@ -286,33 +374,32 @@ const commands = [
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.55rem 0.6rem 0.7rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
+  padding: 0.55rem 0.75rem 0.7rem;
+  color: var(--md-on-surface-variant);
 }
 
 .palette-input svg {
-  width: 0.95rem;
+  width: 1rem;
 }
 
 .cmd {
   display: flex;
   justify-content: space-between;
-  margin-top: 0.25rem;
-  padding: 0.45rem 0.6rem;
-  border-radius: 8px;
+  margin-top: 0.15rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--forma-lg-ampliada);
 }
 
 .cmd.on {
-  background: var(--soft);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
 
 kbd {
-  padding: 0 0.35rem;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  color: var(--muted);
-  font-family: var(--font-ui);
+  padding: 0 0.4rem;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--forma-xs);
+  font-family: inherit;
   font-size: 0.7rem;
 }
 

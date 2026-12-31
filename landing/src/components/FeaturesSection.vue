@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import AppIcon from './mock/AppIcon.vue'
+import BudgetRow from './mock/BudgetRow.vue'
+import ShapeIcon from './mock/ShapeIcon.vue'
+import { rowShape } from './mock/shapes'
 import type { IconName } from './mock/icons'
 import { formatBs, useCountUp } from '../composables/useCountUp'
 import { prefersReducedMotion, useInView } from '../composables/useInView'
@@ -40,10 +42,10 @@ const features: { title: string; text: string; icon: IconName }[] = [
 
 // Illustrative plan for the lead card. The server renders the assigned state (Bs 0 available, full bars).
 const budgets = [
-  { name: 'Alquiler', amount: 2000, fill: 1, icon: 'home', tone: 'violet' },
-  { name: 'Comida', amount: 1400, fill: 0.7, icon: 'box', tone: 'yellow' },
-  { name: 'Transporte', amount: 600, fill: 0.3, icon: 'truck', tone: 'yellow' },
-  { name: 'Ahorro', amount: 800, fill: 0.4, icon: 'flag', tone: 'green' },
+  { name: 'Alquiler', amount: 2000, value: 1, icon: 'key' },
+  { name: 'Comida', amount: 1400, value: 1, icon: 'utensils' },
+  { name: 'Transporte', amount: 600, value: 1, icon: 'bus' },
+  { name: 'Ahorro', amount: 800, value: 1, icon: 'flag' },
 ] as const
 const TOTAL = budgets.reduce((sum, b) => sum + b.amount, 0)
 
@@ -71,7 +73,7 @@ watch(wideInView, (seen) => {
 </script>
 
 <template>
-  <section id="funciones" class="section features" aria-labelledby="funciones-title">
+  <section id="funciones" class="section tonal" aria-labelledby="funciones-title">
     <div class="container">
       <div class="section-head" data-reveal>
         <p class="label">Funciones</p>
@@ -82,7 +84,7 @@ watch(wideInView, (seen) => {
       <ul class="bento">
         <li ref="lead" class="card item lead" data-reveal>
           <div class="text">
-            <span class="tile"><AppIcon name="target" /></span>
+            <ShapeIcon class="icon" icon="target" shape="estallido" />
             <h3>Presupuesto base cero</h3>
             <p>
               Todo lo que registras aparece en «Disponible para asignar» hasta que le das un trabajo. Grupos de
@@ -90,30 +92,36 @@ watch(wideInView, (seen) => {
             </p>
           </div>
           <div class="plan" :class="{ armed }" aria-hidden="true">
-            <p class="plan-label">Disponible para asignar</p>
-            <p class="plan-value num">{{ formatBs(available.value.value) }}</p>
-            <div class="plan-list">
-              <div v-for="(b, i) in budgets" :key="b.name" class="budget" :style="{ '--i': i, '--fill': b.fill }">
-                <span class="tile" :class="b.tone"><AppIcon :name="b.icon" /></span>
-                <span class="budget-main">
-                  <span class="budget-name">{{ b.name }}</span>
-                  <span class="track"><i></i></span>
-                </span>
-                <span class="num budget-amount">{{ formatBs(b.amount, 0) }}</span>
-              </div>
+            <div class="plan-avail">
+              <p class="plan-label">Disponible para asignar</p>
+              <p class="plan-value num">{{ formatBs(available.value.value) }}</p>
+            </div>
+            <div class="segmentada">
+              <BudgetRow
+                v-for="(b, i) in budgets"
+                :key="b.name"
+                :style="{ '--i': i }"
+                :icon="b.icon"
+                :shape="rowShape(i)"
+                tone="violeta"
+                :name="b.name"
+                :note="`de ${formatBs(b.amount)} asignados`"
+                :amount="formatBs(b.amount)"
+                :value="b.value"
+              />
             </div>
           </div>
         </li>
 
         <li v-for="(f, i) in features" :key="f.title" class="card item" data-reveal :style="{ '--i': (i % 2) + 1 }">
-          <span class="tile"><AppIcon :name="f.icon" /></span>
+          <ShapeIcon class="icon" :icon="f.icon" :shape="rowShape(i)" />
           <h3>{{ f.title }}</h3>
           <p>{{ f.text }}</p>
         </li>
 
         <li ref="wide" class="card item wide" data-reveal style="--i: 1">
           <div class="text">
-            <span class="tile"><AppIcon name="chart" /></span>
+            <ShapeIcon class="icon" icon="chart" shape="trebol" />
             <h3>Reportes y tableros</h3>
             <p>Arma tus propios gráficos o usa los listos: gasto por presupuesto, flujo neto, tendencias.</p>
           </div>
@@ -127,11 +135,6 @@ watch(wideInView, (seen) => {
 </template>
 
 <style scoped>
-.features {
-  border-block: 1px solid var(--line);
-  background: var(--sunken);
-}
-
 .bento {
   display: grid;
   gap: var(--s4);
@@ -166,34 +169,20 @@ watch(wideInView, (seen) => {
   flex-direction: column;
   gap: var(--s3);
   padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  transition:
-    transform var(--dur-3) var(--ease-out),
-    border-color var(--dur-2) var(--ease-out),
-    box-shadow var(--dur-3) var(--ease-out);
+  border-radius: var(--forma-xl);
 }
 
-.item:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-card);
-  transform: translateY(-3px);
-}
-
-.item .tile {
+.icon {
   margin-bottom: var(--s2);
-  transition:
-    background-color var(--dur-2) var(--ease-out),
-    color var(--dur-2) var(--ease-out);
 }
 
-.item:hover > .tile,
-.item:hover .text > .tile {
-  background: var(--amber-soft);
-  color: var(--amber);
+.item:hover .icon :deep(.back) {
+  transform: rotate(40deg);
 }
 
 .item p {
-  color: var(--ink-2);
-  font-size: 0.98rem;
+  color: var(--md-on-surface-variant);
+  font-size: var(--texto-body-md);
 }
 
 .text {
@@ -206,96 +195,62 @@ watch(wideInView, (seen) => {
   gap: var(--s7);
 }
 
+/* The lead card uses the app's highlighted surface. */
+.lead.card {
+  border-color: transparent;
+  background: var(--md-primary-container);
+  box-shadow: none;
+}
+
+.lead .text h3 {
+  font-size: var(--texto-title-lg);
+}
+
+.lead .text h3,
+.lead .text p {
+  color: var(--md-on-primary-container);
+}
+
+.lead .icon {
+  --tono-fondo: var(--md-primary);
+  --tono-tinta: var(--md-on-primary);
+}
+
 .lead,
 .wide {
   justify-content: space-between;
 }
 
-/* Mini Plan screen. */
+/* Mini Planes screen, at the real size of the app. */
 .plan {
-  padding: 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--bg);
-  text-align: center;
+  --dp: 1px;
+  display: grid;
+  gap: var(--s2);
 }
 
-.plan-label {
-  color: var(--ink-2);
-  font-size: 0.85rem;
+.plan .plan-avail {
+  padding: var(--s4);
+  border-radius: var(--forma-lg-ampliada);
+  background: var(--md-primary);
+}
+
+.plan .plan-avail p {
+  color: var(--md-on-primary);
+}
+
+.plan .plan-label {
+  font-size: var(--texto-label-lg);
+  font-weight: var(--peso-medio);
 }
 
 .plan .plan-value {
   font-size: clamp(1.9rem, 3vw, 2.4rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: var(--peso-negrita);
   line-height: 1.2;
 }
 
-.plan-list {
-  display: grid;
-  margin-top: var(--s4);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  text-align: left;
-}
-
-.budget {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  padding: 0.65rem 0.8rem;
-  font-size: 0.88rem;
-}
-
-.budget + .budget {
-  border-top: 1px solid var(--line);
-}
-
-.budget .tile {
-  width: 2rem;
-  height: 2rem;
-  margin: 0;
-  border-radius: 8px;
-}
-
-.budget .tile svg {
-  width: 1rem;
-  height: 1rem;
-}
-
-.budget-main {
-  display: grid;
-  flex: 1;
-  gap: 0.35rem;
-}
-
-.budget-name {
-  font-family: var(--font-ui);
-  font-weight: 600;
-}
-
-.budget-amount {
-  font-weight: 600;
-}
-
-.track {
-  display: block;
-  height: 0.28rem;
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  background: var(--soft);
-}
-
-.track i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--amber-fill);
-  transform: scaleX(var(--fill));
-  transform-origin: left;
+.plan .segmentada > * {
+  --extremo: var(--forma-lg-ampliada);
 }
 
 /* Bars of the reports card. */
@@ -310,14 +265,14 @@ watch(wideInView, (seen) => {
 .chart i {
   flex: 1;
   height: 100%;
-  border-radius: 6px 6px 2px 2px;
-  background: var(--soft);
+  border-radius: var(--forma-sm) var(--forma-sm) var(--forma-xs) var(--forma-xs);
+  background: var(--md-surface-container-highest);
   transform: scaleY(var(--h));
   transform-origin: bottom;
 }
 
 .chart i:last-child {
-  background: var(--amber-fill);
+  background: var(--md-primary);
 }
 
 @media (min-width: 700px) {
@@ -337,18 +292,12 @@ watch(wideInView, (seen) => {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .armed .track i {
-    animation: fill-x var(--dur-slow) var(--ease-out) calc(200ms + var(--i) * var(--stagger)) both;
+  .armed .segmentada > * :deep(.progress) {
+    animation: avance var(--dur-slow) var(--ease-out) calc(200ms + var(--i) * var(--stagger)) both;
   }
 
   .armed.chart i {
     animation: fill-y var(--dur-reveal) var(--ease-out) calc(300ms + var(--i) * 50ms) both;
-  }
-
-  @keyframes fill-x {
-    from {
-      transform: scaleX(0);
-    }
   }
 
   @keyframes fill-y {
@@ -359,8 +308,7 @@ watch(wideInView, (seen) => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .item,
-  .item:hover {
+  .item:hover .icon :deep(.back) {
     transform: none;
   }
 }

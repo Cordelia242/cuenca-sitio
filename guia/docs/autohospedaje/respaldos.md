@@ -6,7 +6,7 @@ Lo que importa respaldar es la base de datos `cuenca`. No hace falta respaldar `
 
 ## Hacer un respaldo
 
-Desde `deploy/tercero/`:
+Desde la carpeta del paquete:
 
 ```sh
 ./respaldar.sh --frase-archivo ~/frase-cuenca   # o sin opciones: pregunta la frase dos veces

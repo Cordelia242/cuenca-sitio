@@ -4,8 +4,8 @@ El **autohospedaje** te permite guardar los datos de tus espacios en un **servid
 
 Esta sección es para quien va a **instalar y operar** el servidor. Necesitas sentirte cómodo con una terminal de Linux y con Docker.
 
-!!! warning "Todavía no está disponible en la app"
-    El paquete del servidor ya existe, pero la app todavía no permite registrar un servidor ni guardar un espacio en él. Esa pantalla llegará en una próxima versión. Mientras tanto, puedes instalar el servidor y probarlo, pero todavía no puedes alojar espacios en él.
+!!! note "Se configura desde el teléfono"
+    Los servidores se registran en la app del teléfono, en **Más → Servidores propios**, con tu cuenta de Cuenca. La web muestra los espacios que ya viven en un servidor propio, pero no permite registrar servidores. Compartir un espacio todavía requiere un plan de Cuenca, también si lo guardas en tu servidor.
 
 ## Qué ganas y qué cambia
 
@@ -25,9 +25,10 @@ La nube de Cuenca no se conecta a tu servidor: son los dispositivos los que habl
 
 1. Revisa los [requisitos](requisitos.md): un equipo Linux con Docker, un dominio y los puertos 80 y 443 abiertos.
 2. [Consigue el paquete del servidor](conseguir-el-paquete.md).
-3. Instálalo con la [instalación guiada](instalacion.md) (recomendada) o con la [instalación manual](instalacion-manual.md).
-4. Registra el servidor en la app de Cuenca. *Llegará en una próxima versión.*
-5. Programa los [respaldos](respaldos.md) y revisa la [lista de seguridad](seguridad.md).
+3. [Registra el servidor en la app](instalacion.md#registrar-el-servidor-en-la-app) para obtener su servidorId.
+4. Instálalo con la [instalación guiada](instalacion.md) (recomendada) o con la [instalación manual](instalacion-manual.md).
+5. En la app, toca **Verificar** y [guarda un espacio en él](instalacion.md#guardar-un-espacio-en-tu-servidor).
+6. Programa los [respaldos](respaldos.md) y revisa la [lista de seguridad](seguridad.md).
 
 ## Para mantenerlo
 

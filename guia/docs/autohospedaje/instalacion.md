@@ -8,23 +8,20 @@ En estos pasos usamos el dominio de ejemplo `cuenca.example.com`. Cámbialo por 
 
 1. Crea un registro DNS `A` o `AAAA` de tu dominio hacia la IP pública del equipo.
 2. Abre los puertos 80 y 443 hacia el equipo.
-3. Ten a mano el **servidorId**: el identificador que te da la app de Cuenca al registrar la dirección de tu servidor (`https://cuenca.example.com`). El instalador lo pide.
-
-!!! warning "Registrar el servidor en la app: disponible en una próxima versión"
-    La app todavía no tiene la pantalla para registrar un servidor y obtener su servidorId. Hasta que llegue, puedes preparar el equipo y probar el paquete, pero no completar el registro.
+3. Ten a mano el **servidorId**: el identificador que te da la app de Cuenca al [registrar la dirección de tu servidor](#registrar-el-servidor-en-la-app) (`https://cuenca.example.com`). El instalador lo pide.
 
 ## Instalar paso a paso
 
 1. Entra en la carpeta del paquete:
 
     ```sh
-    cd deploy/tercero
+    cd cuenca-selfhosted-<versión>
     ```
 
-2. Ejecuta el instalador. `--construir` construye la imagen del gateway desde tu copia del repositorio, porque todavía no se publica una (mira [Conseguir el paquete](conseguir-el-paquete.md)):
+2. Ejecuta el instalador:
 
     ```sh
-    ./instalar.sh --construir
+    ./instalar.sh
     ```
 
 3. Responde sus preguntas. Si una tiene un valor entre corchetes, presiona Enter para aceptarlo:
@@ -47,16 +44,13 @@ En estos pasos usamos el dominio de ejemplo `cuenca.example.com`. Cámbialo por 
     ok: cuenca.example.com resuelve a este equipo
     ok: claves públicas de la nube accesibles
     Descargando las imágenes...
-    Construyendo la imagen del gateway...
-    AVISO: la imagen del gateway (cuenca-gateway:local) no va fijada por digest (@sha256:...)
+    ok: imagen del gateway descargada
     ok: imágenes listas
     Arrancando (espera hasta 300 s a que todo esté sano)...
     ok: todos los servicios están sanos
 
     Listo: tu servidor de Cuenca está en marcha.
     ```
-
-    El aviso sobre el digest es normal mientras construyas la imagen en tu equipo.
 
 5. Comprueba que el servidor publica tu servidorId:
 
@@ -97,7 +91,7 @@ Si quieres cambiar el dominio de una instalación existente, el instalador te pi
 Con `--no-interactivo`, el instalador no pregunta nada y lo que falte es un error. Sirve para automatizar:
 
 ```sh
-./instalar.sh --no-interactivo --construir --dominio cuenca.example.com --correo tu@example.com --servidores srv_abc123
+./instalar.sh --no-interactivo --dominio cuenca.example.com --correo tu@example.com --servidores srv_abc123
 ```
 
 Las opciones más usadas:
@@ -107,8 +101,7 @@ Las opciones más usadas:
 | `--dominio` | Dominio del servidor, sin `https://`. |
 | `--correo` | Correo de contacto del certificado. |
 | `--servidores` | Los servidorId que aceptas, separados por comas. |
-| `--imagen-gateway` | Imagen del gateway que se usa en lugar de construirla, mejor fijada por digest (`@sha256:...`). |
-| `--construir` | Construye la imagen del gateway desde el repositorio si no está en el equipo. |
+| `--imagen-gateway` | Otra imagen del gateway, mejor fijada por digest (`@sha256:...`). Por defecto, la publicada para la versión de tu paquete. |
 | `--puerto-http`, `--puerto-https` | Puertos publicados. Por defecto, `80` y `443`. |
 | `--cambiar-dominio` | Permite cambiar el dominio o el puerto de una instalación existente sin preguntar. |
 | `--espera` | Segundos máximos para que todo esté sano. Por defecto, 300. |
@@ -120,21 +113,28 @@ Las opciones más usadas:
 Con `--local`, el servidor responde solo en tu equipo, en `http://localhost:8080`, sin dominio, sin certificado y sin DNS:
 
 ```sh
-./instalar.sh --local --construir
+./instalar.sh --local
 ```
 
 El instalador igual te pide un servidorId. No uses `--local` en la carpeta de una instalación que ya sirve un dominio: dejaría de servirlo. Para eso, usa una copia del paquete en otra carpeta.
 
 ## Registrar el servidor en la app
 
-!!! warning "Disponible en una próxima versión"
-    La app todavía no tiene la pantalla para registrar tu servidor, verificarlo y guardar un espacio en él. Cuando llegue, esta sección explicará cómo hacerlo paso a paso.
+1. En el teléfono, con tu cuenta de Cuenca abierta, ve a **Más → Servidores propios**.
+2. Escribe la **URL del servidor** (por ejemplo, `https://cuenca.example.com`) y, si quieres, un nombre. Toca **Registrar servidor**.
+3. Copia el id que aparece en la tarjeta del servidor, o envíalo a quien lo opera con **Compartir id**. Ese es tu servidorId.
+4. Escribe ese servidorId en el servidor: es una de las preguntas del instalador. Si ya lo instalaste, ejecuta `./instalar.sh --servidores <servidorId>`.
+5. Cuando el servidor esté en marcha, vuelve a la app y toca **Verificar**. La app consulta tu servidor y, si encuentra tu servidorId, lo marca como **Verificado**.
 
-Lo previsto, que puede cambiar cuando llegue la pantalla:
+El servidor rechaza los permisos de cualquier servidorId que no esté en su lista.
 
-- Registras en la app la dirección de tu servidor (por ejemplo, `https://cuenca.example.com`) y recibes un servidorId.
-- Escribes ese servidorId en el servidor con `./instalar.sh --servidores <servidorId>`. El servidor rechaza los permisos de cualquier servidorId que no esté en su lista.
-- **Pendiente:** está previsto que la app compruebe tu servidor con `https://cuenca.example.com/cuenca/v1/info` y lo marque como verificado si encuentra tu servidorId. La app todavía no lo hace. Mientras tanto, puedes hacer esa misma consulta tú con `curl`, como en el paso 5 de la instalación.
+## Guardar un espacio en tu servidor
+
+1. En el teléfono, crea un espacio o edita uno que ya tengas.
+2. En **Dónde se guarda**, elige tu servidor.
+3. Lee el aviso: quien opera el servidor puede leer los datos. Si estás de acuerdo, toca **Aceptar y guardar allí**.
+
+Mientras el espacio se mueve, se puede ver, pero no editar. Para guardar un espacio **compartido** en tu servidor, créalo primero y muévelo después desde **Editar espacio**.
 
 ## Siguiente paso
 

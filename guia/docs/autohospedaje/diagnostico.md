@@ -2,7 +2,7 @@
 
 Si algo no funciona, `diagnostico.sh` imprime un informe del estado de tu servidor. **Solo lee**: no arranca, no detiene, no descarga ni escribe nada.
 
-Desde `deploy/tercero/`:
+Desde la carpeta del paquete:
 
 ```sh
 ./diagnostico.sh

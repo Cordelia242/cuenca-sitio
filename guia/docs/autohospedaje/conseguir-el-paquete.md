@@ -1,28 +1,19 @@
 # Conseguir el paquete
 
-El **paquete del servidor** es una carpeta con la configuración de Docker Compose y los scripts para instalar, actualizar, respaldar, restaurar y diagnosticar. Se llama `deploy/tercero/`.
+El **paquete del servidor** es una carpeta con la configuración de Docker Compose y los scripts para instalar, actualizar, respaldar, restaurar y diagnosticar. Se llama `cuenca-selfhosted-<versión>`.
 
-## Cómo se entrega hoy
+## Descargarlo
 
-Por ahora, el paquete **todavía no se publica por separado**:
-
-- El paquete vive dentro del repositorio de Cuenca, en la carpeta `deploy/tercero/`.
-- La **imagen del gateway** (el servicio que recibe los cambios de los dispositivos) todavía no está publicada en un registro de contenedores. Se construye en tu equipo a partir de una copia del repositorio.
-
-Con una copia del repositorio, tienes dos formas de construir la imagen:
-
-- Deja que lo haga el instalador con `--construir` (lo verás en [Instalación guiada](instalacion.md)). Tarda unos minutos, solo la primera vez.
-- O constrúyela tú, desde la raíz del repositorio:
+1. Entra en la página de [versiones publicadas](https://github.com/Cordelia242/cuenca-selfhosted/releases) y descarga los dos archivos de la última: `cuenca-selfhosted-<versión>.tar.gz` y `cuenca-selfhosted-<versión>.tar.gz.sha256`.
+2. Comprueba la descarga, descomprímela y entra en su carpeta. Cambia `<versión>` por la que descargaste:
 
     ```sh
-    docker build -f gateway/Dockerfile -t cuenca-gateway:local .
+    sha256sum -c cuenca-selfhosted-<versión>.tar.gz.sha256
+    tar -xzf cuenca-selfhosted-<versión>.tar.gz
+    cd cuenca-selfhosted-<versión>
     ```
 
-Cuando se publique la imagen, bastará con indicar su nombre con `--imagen-gateway` y ya no hará falta el repositorio.
-
-<!-- EDITAR: cuando el paquete y la imagen del gateway se publiquen, reemplaza el contenido de este bloque con la dirección de descarga del paquete y el nombre de la imagen fijada por digest (@sha256:...). Quita también la frase "Pendiente". -->
-!!! info "Dónde descargar"
-    **Pendiente.** Todavía no hay una dirección pública para descargar el paquete ni la imagen del gateway. Cuando estén disponibles, los enlaces aparecerán aquí.
+La **imagen del gateway** (el servicio que recibe los cambios de los dispositivos) está publicada en `ghcr.io/cordelia242/cuenca-gateway`. El instalador descarga la que corresponde a la versión de tu paquete.
 
 ## Qué trae el paquete
 

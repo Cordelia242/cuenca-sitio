@@ -8,7 +8,7 @@ Operar un servidor significa cuidar los datos de otras personas. Revisa esta lis
 - [ ] `.env` tiene permisos `600` y **no está en ningún repositorio**.
 - [ ] Solo los puertos 80 y 443 están abiertos hacia el equipo. La base de datos nunca publica puertos.
 - [ ] `CUENCA_SERVIDORES_PERMITIDOS` tiene **solo los servidorId que aceptas**.
-- [ ] Si usas una imagen publicada del gateway, va fijada por digest (`@sha256:...`).
+- [ ] Si usas una imagen del gateway distinta de la que trae el paquete, va fijada por digest (`@sha256:...`).
 
 ## Respaldos
 

@@ -14,8 +14,8 @@
 ??? question "Mi dominio no resuelve a este equipo"
     Crea o corrige el registro DNS `A` o `AAAA` hacia la IP pública del equipo. Sin él, el servidor no puede obtener su certificado HTTPS. Los cambios de DNS pueden tardar en propagarse.
 
-??? question "Dice que falta la imagen del gateway"
-    La imagen del gateway todavía no se publica. Ejecuta el instalador desde una copia del repositorio con `--construir`. Mira [Conseguir el paquete](conseguir-el-paquete.md).
+??? question "No se puede descargar la imagen del gateway"
+    El instalador la descarga de `ghcr.io`. Comprueba que el equipo tiene salida a Internet y que ningún cortafuegos bloquea esa dirección. Después, vuelve a ejecutar `./instalar.sh`.
 
 ??? question "El servidor no llegó a estar sano"
     El instalador muestra el estado de cada servicio y sus últimos registros. Algunas pistas que da el propio instalador:
@@ -35,13 +35,16 @@
 ## Uso
 
 ??? question "¿Puedo alojar los espacios de mi familia en mi servidor?"
-    Sí. Cada persona registra tu servidor en su app y recibe su propio servidorId, y tú lo agregas a tu lista con `./instalar.sh --servidores`. Recuerda que **puedes leer todos los datos de los espacios que alojas**, así que asegúrate de que lo saben. *El registro en la app llegará en una próxima versión.*
+    Sí. Cada persona registra tu servidor en su app y recibe su propio servidorId, y tú lo agregas a tu lista con `./instalar.sh --servidores`. Recuerda que **puedes leer todos los datos de los espacios que alojas**, así que asegúrate de que lo saben.
 
 ??? question "¿Puedo mover un espacio entre la nube y mi servidor, o entre dos servidores?"
-    Todavía no. La app no tiene, por ahora, la opción de mover un espacio a un servidor propio. Llegará en una próxima versión.
+    Sí, desde el teléfono, si tú creaste el espacio. Edítalo y elige otro lugar en **Dónde se guarda**. Los datos se copian y, cuando llegan completos, se borran del lugar anterior. Mientras tanto, el espacio se puede ver, pero no editar.
 
 ??? question "¿La app de la tienda se conecta a servidores propios?"
-    Todavía no. La app no tiene, por ahora, la pantalla para registrar un servidor ni guardar espacios en él.
+    Sí. Regístralo en **Más → Servidores propios**. Mira [Registrar el servidor en la app](instalacion.md#registrar-el-servidor-en-la-app).
+
+??? question "La app dice «Servidor desactualizado»"
+    Tu servidor necesita una versión más nueva. Mira [Actualizar el servidor](actualizar.md). Los cambios de cada persona están guardados en su dispositivo y se suben solos después de actualizar.
 
 ??? question "Si alguien sale de un espacio, ¿cuándo pierde el acceso a mi servidor?"
     En unos 15 minutos, cuando vence su permiso. La copia que ya tenía en su dispositivo se queda allí.

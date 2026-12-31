@@ -1,7 +1,8 @@
 # Investigación de diseño del sitio
 
 Este documento recoge la investigación previa al rediseño de la página (`landing/`) y de la guía (`guia/`), y las
-decisiones de estilo y de movimiento que salieron de ella. La investigación se hizo el 26 de octubre de 2026.
+decisiones de estilo y de movimiento que salieron de ella. La investigación se hizo el 26 de octubre de 2026. Las
+decisiones de estilo se actualizaron el 31 de diciembre de 2026, cuando la app adoptó Material 3 Expressive.
 
 ## Cómo se investigó
 
@@ -47,15 +48,16 @@ decisiones de estilo y de movimiento que salieron de ella. La investigación se 
 1. **Producto real como imagen principal** (Linear, Copilot): el hero muestra una recreación en HTML y CSS de la
    pantalla Inicio de la app, con cifras de ejemplo marcadas como tales. Va al lado del titular y no debajo, porque una
    pantalla de teléfono es alta y en escritorio así el titular y el producto se ven juntos sin hacer scroll.
-2. **Titular editorial en serif con texto en sans** (Linear, Browser Company, YNAB): da al sitio una voz propia sin
-   salir de la familia de la app, que usa sans en todo.
+2. **Titular grande con una palabra destacada** (YNAB, Mercury): Roboto en negrita, la fuente de la app, con una palabra
+   en el color primario. En el hero, esa palabra lleva debajo la onda de las barras de progreso de la app. Sustituye al
+   titular en serif de la primera versión, que ya no tenía relación con la app.
 3. **Orden narrativo de las apps de finanzas** (YNAB, Copilot): día a día (el problema) → funciones → teléfono y web →
    privacidad → cómo funciona → planes → CTA. Es el orden que ya tenía la página; se conserva.
 4. **Cómo funciona como relato fijado** (cabeceras y secciones `sticky` de YNAB y Vercel): en escritorio el teléfono
    queda fijo y su pantalla cambia con cada paso. En pantallas chicas los pasos se apilan, cada uno con su estado.
 5. **Rejilla tipo bento para funciones** (pilares de Linear, tarjetas de Stripe): una tarjeta grande con una maqueta
-   del plan y tarjetas pequeñas con un mosaico de ícono neutro, como las filas de la app.
-6. **Cabecera fija que gana borde al hacer scroll** (Notion Calendar, YNAB) y **navegación con el apartado activo
+   del plan y tarjetas pequeñas con un ícono dentro de una forma expresiva, como las filas de la app.
+6. **Cabecera fija que cambia de tono al hacer scroll** (Notion Calendar, YNAB) y **navegación con el apartado activo
    resaltado** por una píldora que se desliza.
 7. **Pocas duraciones con nombre** (Notion Calendar, Stripe): micro-interacciones de 120 a 240 ms, revelados de 700 ms,
    coreografía del hero de 900 ms. Nada pasa de un segundo, salvo la cuenta del número del hero.
@@ -71,18 +73,23 @@ decisiones de estilo y de movimiento que salieron de ella. La investigación se 
 
 ## Decisiones de estilo propio
 
-- **Paleta**: la de la app, sin cambios. Grises puros para el cromo (`#FAFAFA`, `#FFFFFF`, `#F1F1F1`, `#E4E4E4`,
-  `#6B6B6B`, `#111111` y sus equivalentes oscuros), la acción principal en tinta (botón negro en claro, casi blanco en
-  oscuro) y el **ámbar** como único acento: el punto de los rótulos de sección, la palabra destacada del titular, las
-  barras de progreso y la barra de lectura. El verde y el rojo solo aparecen donde la app los usa, en montos de
-  ingreso y gasto. La marca «Aguayo» (cuatro franjas escalonadas en magenta, naranja, verde y añil) conserva sus
+- **Paleta**: los roles de color de Material 3 que la app genera desde la semilla de su estilo «ambar», en claro y en
+  oscuro. Se copian de la salida de `generarPaleta` (`packages/core/src/compartido/apariencia` en el repo de la app), no se
+  ajustan a mano, y viven solo en `landing/src/styles/tokens.css`. `primary` se reserva para la acción principal, la palabra
+  destacada de los titulares y las barras; las superficies tonales separan las secciones en lugar de los bordes. Los colores
+  de los grupos (amarillo, verde, azul, violeta) y el verde de ingreso solo aparecen en las maquetas y en los íconos de «Día
+  a día», como en la app. La marca «Aguayo» (cuatro franjas escalonadas en magenta, naranja, verde y añil) conserva sus
   colores propios en el logotipo y no se usa como acento de la interfaz.
-- **Tipografía**: *Instrument Serif* para titulares (voz editorial del sitio), *Inter* para el texto y *Space Grotesk*
-  para cifras, botones y títulos de producto (las dos fuentes de la app). Las tres se sirven desde el propio sitio con
-  Fontsource, con fuentes del sistema como respaldo.
-- **Forma**: radios de la app (10, 16, 20 y 28 px), sombras suaves negras, bordes de 1 px casi invisibles.
-- **Anatomía**: filas con mosaico de ícono, título y subtítulo dentro de tarjetas redondeadas; números grandes de
-  display; una sola acción principal por bloque; rótulos de sección pequeños en mayúsculas.
+- **Tipografía**: *Roboto* variable en todo el sitio, como en la app. El texto y los componentes siguen la escala de Material
+  3; los titulares tienen una escala propia, fluida y en negrita. Se sirve desde el propio sitio, con fuentes del sistema como
+  respaldo.
+- **Forma**: la escala de Material 3 (4, 8, 12, 16, 20 y 28 px, y píldora) y las formas expresivas de la app (galleta,
+  trébol, estallido y círculo) detrás de los íconos, del teléfono del hero y de la tarjeta destacada. Las tarjetas llevan
+  sombra suave en claro y borde fino en oscuro.
+- **Anatomía**: botones en píldora (relleno, tonal y con contorno), listas segmentadas con 2 px entre filas, barras de
+  progreso onduladas, números grandes y una sola acción principal por bloque; rótulos de sección pequeños en mayúsculas.
+- **Maquetas**: recrean Inicio, Planes y Movimientos de la app publicada, a escala de un teléfono de 360 dp de ancho, y
+  el cliente web con su barra de navegación lateral. No muestran funciones sin publicar.
 - **Espacio**: mucho aire entre secciones y una rejilla contenida de 1200 px.
 
 ## Lenguaje de movimiento

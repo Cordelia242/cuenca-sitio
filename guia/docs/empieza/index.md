@@ -29,7 +29,7 @@ La propia app la resume así:
 
 ## Tus datos
 
-En el teléfono, tu plan vive en tu dispositivo: funciona sin conexión y sin crear una cuenta. Crear una cuenta de Cuenca es opcional y sirve para tener tus datos en varios dispositivos y para compartir espacios con otras personas.
+En el teléfono, tu plan vive en tu dispositivo: funciona sin conexión y sin crear una cuenta. Crear una cuenta de Cuenca es opcional: sirve para guardar tus espacios en la nube, tenerlos en varios dispositivos y compartirlos con otras personas. Tú eliges, espacio por espacio, cuáles se quedan solo en tu teléfono.
 
 ## Sigue leyendo
 

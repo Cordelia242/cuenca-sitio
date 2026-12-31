@@ -4,14 +4,14 @@ Te depositaron **Bs 5.000**. Antes de gastar un solo boliviano, dale un trabajo 
 
 ## Pasos
 
-1. **Registra el ingreso.** Toca **+**, elige **Ingreso**, escribe Bs 5.000 y el título "Sueldo". En **¿Para qué es?**, elige **Disponible para asignar**. Elige la cuenta del banco y guarda.
+1. **Registra el ingreso.** En el teléfono, mantén presionado **+** y elige **Ingreso**; en la web, toca **Nuevo** en **Movimientos**. Escribe Bs 5.000. En **¿Para qué es?**, elige **Disponible para asignar**. Elige la cuenta del banco y guarda.
 2. **Abre el plan.** Ve a **Planes** (en la web, **Plan**). Verás los Bs 5.000 en **Disponible para asignar**.
 3. **Toca Asignar** y reparte en este orden:
     1. Lo que no puede esperar: vivienda, servicios, comida, transporte.
     2. Cuotas de deudas y el pago de tu tarjeta.
     3. Lo que apartas para gastos irregulares y metas.
     4. Lo que te queda para gustos: salidas, ropa.
-4. **Llega a cero.** Cuando veas **Todo asignado**, terminaste.
+4. **Llega a cero.** Cuando no quede nada por asignar, terminaste.
 
 <figure class="clip">
   <video autoplay muted loop playsinline preload="metadata" width="324" height="720" poster="../../videos/asignar-el-sueldo.jpg" aria-label="En el teléfono: repartir el sueldo entre Alquiler, Comida y Transporte desde Planes → Asignar.">

@@ -4,10 +4,10 @@ Pagaste **Bs 1.200** de tu tarjeta de crédito desde tu cuenta del banco. En Cue
 
 ## Pasos
 
-1. Toca **+** y elige **Transferencia** (en la web, abre **Nueva transferencia**).
+1. En el teléfono, mantén presionado **+** y elige **Transferencia**. En la web, en **Movimientos**, toca **Transferir**.
 2. **Cuenta de origen**: tu cuenta del banco.
 3. **Cuenta de destino**: tu tarjeta de crédito.
-4. Escribe **Bs 1.200** y un título, como "Pago tarjeta".
+4. Escribe **Bs 1.200**.
 5. Guarda.
 
 La deuda de la tarjeta baja Bs 1.200. El presupuesto de pago de la tarjeta, en el grupo **Pagos de tarjetas de crédito**, también baja.

@@ -8,16 +8,17 @@ Es la parte principal de Cuenca y está disponible para Android.
 
 - Funciona **sin conexión** y **sin crear una cuenta**.
 - Es ideal para anotar un gasto en el momento, en la tienda o en el micro.
-- Abajo tienes cuatro pestañas: **Inicio**, **Planes**, **Movimientos** y **Más**. En el centro está el botón **+** para registrar un movimiento nuevo.
-- En **Más** encuentras todo lo demás: cuentas, etiquetas, préstamos, movimientos programados, reportes, configuración y respaldo.
+- Abajo tienes cuatro pestañas: **Inicio**, **Planes**, **Movimientos** y **Más**. En **Inicio** y en **Movimientos** verás el botón **+**, abajo a la derecha, para registrar un movimiento nuevo.
+- En **Más** encuentras todo lo demás: **Espacios**, **Cuentas**, **Préstamos**, **Programadas**, **Modo compra**, **Reportes**, **Etiquetas**, **Personas**, **Mapa**, **Ajustes** y **Ayuda**.
 
 ## La versión web
 
 Es Cuenca para la computadora, pensada para una pantalla grande.
 
 - Necesita una **cuenta de Cuenca**, que creas con tu cuenta de Google.
+- Muestra los espacios que guardas en la nube. Los que dejaste solo en tu teléfono no aparecen.
 - Es cómoda para tareas largas: revisar el mes, ordenar movimientos, importar el extracto del banco o mirar reportes con calma.
-- Tiene un menú lateral agrupado en **Día a día**, **Organizar**, **Préstamos y tasas**, **Análisis**, **Asistente** y **Espacio y ajustes**.
+- Tiene un menú lateral. Arriba están **Inicio**, **Plan**, **Movimientos** y **Cuentas**. Después vienen dos grupos, **Análisis** y **Organizar**, y al final **Configuración**, **Espacios** y **Planes**.
 - Se puede usar casi entera con el teclado.
 
 ## La app del reloj
@@ -32,14 +33,20 @@ La mayoría de las funciones están en el teléfono y en la web. Estas son las d
 |---|:---:|:---:|
 | Plan, movimientos y cuentas | ✓ | ✓ |
 | Movimientos programados | ✓ | ✓ |
-| Calendario | — | ✓ |
+| Calendario | ✓ | ✓ |
 | Reportes | ✓ | ✓ |
 | Préstamos | ✓ | ✓ |
 | Espacios compartidos | ✓ | ✓ |
 | Funciona sin cuenta y sin conexión | ✓ | — |
-| Asistente por voz y reloj | ✓ | — |
+| Escanear comprobantes | ✓ | — |
+| Modo compra | ✓ | — |
+| Mapa y lugares | ✓ | — |
+| Avisos | ✓ | — |
+| Reloj (registrar con la voz o con atajos) | ✓ | — |
 | Widgets en la pantalla de inicio | ✓ | — |
 | Restaurar un respaldo y borrar todo | ✓ | — |
+| Cargar un extracto en PDF o Excel | — | ✓ |
+| Vistas guardadas de tus movimientos | — | ✓ |
 | Asistente por chat | — | ✓ |
 | Análisis (patrimonio, flujo, tendencias, edad del dinero) | — | ✓ |
 | Herramientas (reglas, duplicados, auditoría) | — | ✓ |

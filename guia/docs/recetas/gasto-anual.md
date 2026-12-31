@@ -5,13 +5,13 @@ Cada marzo pagas la matrícula del colegio: **Bs 2.400**. En lugar de sufrir en 
 ## Pasos
 
 1. Crea un presupuesto "Matrícula".
-2. Toca el presupuesto y elige **Meta**.
+2. Abre el presupuesto y toca su meta (al principio dice **Sin meta**).
 3. En **¿Qué necesita este presupuesto?**, elige **Rellenar hasta**.
 4. **Monto de la meta**: Bs 2.400.
 5. En **¿Cada cuánto?**, elige **Anual** y la fecha de pago en marzo.
 6. Toca **Guardar meta**.
 
-Cuenca te dirá cada mes cuánto apartar en **Necesario este mes**. Si empiezas con un año de anticipación, son **Bs 200** por mes.
+Cuenca te dirá cada mes cuánto apartar. Si empiezas con un año de anticipación, son **Bs 200** por mes.
 
 Cuando llegue marzo, registra el pago como un **Gasto** en "Matrícula". El dinero ya estará ahí.
 

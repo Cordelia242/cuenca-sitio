@@ -15,8 +15,8 @@ El asistente usa un servicio de inteligencia artificial externo. Para usarlo, ne
 
     El asistente de voz usa **Gemini**, de Google. La clave se consigue en Google AI Studio.
 
-    1. Ve a **Más → Configuraciones**.
-    2. En **Asistente de voz**, toca **Clave y modelo**.
+    1. Ve a **Más → Ajustes**.
+    2. En **Reloj**, toca **Clave y modelo**.
     3. Pega tu **Clave de API de Gemini** y toca **Verificar clave**. Esa clave es un código personal que te da Google para que el asistente pueda entenderte y responder.
     4. Toca **Guardar clave** y elige un **Modelo**.
 
@@ -33,7 +33,7 @@ Para borrarla, toca **Quitar clave**.
 
 ## El chat (en la web)
 
-Abre **Asistente** en el menú lateral y escribe lo que necesitas. Algunos ejemplos que la propia app te sugiere:
+Abre **Análisis → Asistente** en el menú lateral y escribe lo que necesitas. Algunos ejemplos que la propia app te sugiere:
 
 - "Hazme un reporte de mis gastos por mes de los últimos seis meses."
 - "Propón cómo asignar mi presupuesto de este mes."
@@ -45,15 +45,16 @@ El asistente responde con propuestas concretas:
 - Un **reporte**, que puedes guardar con **Guardar en tablero**.
 - Un **Presupuesto propuesto**, con cuánto asignar a cada presupuesto y por qué.
 - Un **Movimiento propuesto**, listo para registrar.
-- Un **perfil de préstamo**, con su tabla de cuotas.
+- Un **Tablero propuesto**, con varios gráficos.
+- Un **perfil de préstamo**, con su tabla de cuotas, o un **Préstamo propuesto**.
 
 Cada propuesta tiene **Confirmar** y **Descartar**. Hasta que no tocas **Confirmar**, nada cambia en tu plan.
 
-Pulsa **Enter** para enviar y **Shift+Enter** para escribir otra línea. Usa **Nueva conversación** para empezar de cero.
+Pulsa **Enter** para enviar y **Shift+Enter** para escribir otra línea. Usa **Nueva conversación** para empezar de cero. Tus conversaciones anteriores quedan en la lista: puedes volver a ellas, cambiarles el nombre o eliminarlas.
 
 ## La voz (en el teléfono y el reloj)
 
-Con la clave de Gemini guardada, puedes hablarle a tu reloj: "Gasté 35 bolivianos en el almuerzo". El teléfono entiende lo que dijiste y te muestra el movimiento para que lo confirmes. También puedes hacerle preguntas, como "¿cuánto me queda para comida?".
+Con la clave de Gemini guardada, puedes hablarle a tu reloj: "Gasté 35 bolivianos en el almuerzo". El teléfono interpreta lo que dijiste y el reloj te muestra el movimiento para que lo confirmes. También puedes hacerle preguntas, como "¿cuánto me queda para comida?".
 
 Todo esto se explica en [El reloj y los atajos](reloj-y-atajos.md).
 

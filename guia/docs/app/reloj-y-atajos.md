@@ -8,17 +8,19 @@ Un **atajo** es un movimiento ya armado que registras con un solo toque. Por eje
 
 === "En el teléfono"
 
-    1. Ve a **Más → Configuraciones → Atajos**.
+    1. Ve a **Más → Ajustes** y, en **Reloj**, toca **Atajos**.
     2. Toca **Nuevo atajo**.
     3. Elige el **Espacio** y escribe un **Nombre** corto (hasta 12 letras, como "Micro" o "Café").
-    4. Completa el **Tipo**, el **Título de la transacción**, el monto, la cuenta y el presupuesto. Si quieres, divídelo entre presupuestos.
+    4. Completa el **Tipo**, el monto, la cuenta y el presupuesto. Si quieres, agrega la persona, notas y etiquetas, o divídelo entre presupuestos.
     5. Guarda.
 
-    Ordénalos con **Subir** y **Bajar**. Los primeros cinco aparecen en el anillo del reloj; los demás, en **Más atajos**.
+    ¿El monto cambia cada vez? Déjalo vacío o en 0 y Cuenca te lo pedirá al usar el atajo.
+
+    Ordénalos con **Subir** y **Bajar**. Los cinco primeros aparecen en el anillo del reloj; los demás, en **Más atajos**.
 
 === "En la web"
 
-    En la web se llaman **Acciones rápidas** y están en el menú lateral, dentro del grupo **Asistente → Acciones rápidas**. Las ejecutas con un clic o desde la paleta de comandos, y justo después puedes **Deshacer**.
+    En la web se llaman **Acciones rápidas** y están en el menú lateral, en **Análisis → Acciones rápidas**. Son propias de ese navegador: no son los mismos atajos del teléfono. Las ejecutas con un clic o desde la paleta de comandos, y justo después puedes **Deshacer**.
 
 ## Widgets del teléfono
 
@@ -26,8 +28,11 @@ En Android puedes poner widgets de Cuenca en tu pantalla de inicio:
 
 - Un widget de **un atajo**: registra ese movimiento con un toque.
 - Un widget de **lista de atajos**: muestra tus atajos y registras cualquiera con un toque.
+- Un widget de **gráfico**: muestra uno de los gráficos de tus [reportes](reportes-y-analisis.md).
 
-Al registrar, el widget muestra **Registrado** con un botón **Deshacer**.
+Para ponerlos, mantén presionada la pantalla de inicio del teléfono, elige los widgets y busca **Cuenca**. El de gráfico también se agrega desde el propio gráfico, en **Reportes**, con **Agregar a la pantalla de inicio**.
+
+Al registrar con un atajo, el widget muestra **Registrado** con un botón **Deshacer**.
 
 ## La app del reloj
 
@@ -48,13 +53,13 @@ Los atajos que no se pueden usar (por ejemplo, si su cuenta está cerrada) se ve
 
 Para esto necesitas la clave de Gemini guardada en el teléfono. Mira [El asistente](asistente.md).
 
-1. Toca el micrófono y di lo que pasó, por ejemplo: "Gasté 35 bolivianos en el almuerzo con la tarjeta".
+1. Toca el micrófono y di lo que pasó, por ejemplo: "Gasté 35 bolivianos en el almuerzo con la tarjeta". Toca otra vez para enviar.
 2. El teléfono interpreta lo que dijiste y el reloj te muestra una tarjeta con el monto, la cuenta, el presupuesto y la fecha.
-3. Revisa y toca **Confirmar**.
+3. Revisa y toca **Guardar**.
 
 Si algo no está bien:
 
-- Toca el monto para escribirlo.
+- Toca el monto para escribirlo (**Editar monto**).
 - Usa **Corregir por voz** para decirlo de nuevo.
 - Usa **Seguir en el teléfono** para terminar en el teléfono con el formulario ya completo.
 
@@ -72,6 +77,7 @@ También puedes preguntar por tus presupuestos y saldos: "¿Cuánto me queda par
 - **Abre Cuenca en el teléfono**: el reloj necesita que la app del teléfono responda.
 - **Teléfono sin conexión** o **El teléfono no responde**: revisa que el teléfono esté cerca y conectado.
 - **No te entendí**: intenta de nuevo, hablando claro y con el monto.
+- **No se pudo grabar**: permite el micrófono para Cuenca en los ajustes del reloj.
 - **Revisa el teléfono**: el reloj no está seguro de si se guardó. Mira tus movimientos antes de repetir.
 
 ## Consejos

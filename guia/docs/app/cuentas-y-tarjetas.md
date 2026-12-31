@@ -4,6 +4,8 @@ Una **cuenta** es cualquier lugar donde tienes dinero o deuda: tu cuenta del ban
 
 En el teléfono están en **Más → Cuentas**. En la web, en **Cuentas**, en el menú lateral.
 
+Arriba verás tu **Patrimonio neto**: lo que **Tienes** menos lo que **Debes**. Tus [préstamos](prestamos.md) también aparecen en esta lista.
+
 ## Tipos de cuenta
 
 | Tipo | Para qué sirve | ¿Entra al plan? |
@@ -13,7 +15,7 @@ En el teléfono están en **Más → Cuentas**. En la web, en **Cuentas**, en el
 | **Efectivo** | Billetes y monedas que llevas encima. | Sí |
 | **Tarjeta de crédito** | La deuda de tu tarjeta. Sus pagos salen de un presupuesto propio. | Sí |
 | **Otro activo** | Bienes o inversiones que solo quieres ver en tu patrimonio. | No |
-| **Otro pasivo** | Deudas que solo quieres ver en tu patrimonio. | No |
+| **Otro pasivo** | Deudas que solo quieres ver en tu patrimonio. Solo se crea en la web. | No |
 
 Las cuentas que **entran al plan** son el dinero que repartes en presupuestos. Las de **seguimiento** (Otro activo y Otro pasivo) no entran: solo suman o restan a tu patrimonio.
 
@@ -28,32 +30,34 @@ Las cuentas que **entran al plan** son el dinero que repartes en presupuestos. L
     2. Completa **Nombre**, **Tipo** y **Saldo inicial**. Si quieres, también el **Número de cuenta** y la **Fecha de apertura**.
     3. Toca **Crear cuenta**.
 
+    Si lo que quieres anotar es una deuda con cuotas, elige **Préstamo o deuda**: se abre el formulario de [préstamos](prestamos.md).
+
 === "En la web"
 
     1. En **Cuentas**, toca **Nueva cuenta**.
-    2. Completa los mismos datos.
-    3. Toca **Crear cuenta**.
+    2. Completa los mismos datos y guarda.
 
 El **Saldo inicial** es lo que tiene hoy la cuenta. En una tarjeta de crédito, es **lo que debes**.
 
+Si escribes el **Número de cuenta**, el [escaneo de comprobantes](comprobantes.md) puede reconocer cuál es tu cuenta.
+
 ## Ver una cuenta
 
-Toca una cuenta para ver sus movimientos y sus saldos:
+Toca una cuenta para ver sus movimientos y cuánto tiene ahora. También puedes ver:
 
-- **Saldo actual**: lo que tiene ahora (en tarjetas y deudas, verás **Deuda**).
-- **Saldo conciliado**: lo que ya confirmaste con tu banco.
-- **Saldo proyectado**: incluye lo programado hasta fin de mes.
+- Lo **Conciliado**: lo que ya confirmaste con tu banco.
+- El **Saldo proyectado** (en el teléfono): incluye lo programado hasta fin de mes. En las tarjetas dice **Deuda proyectada**.
 
-Desde aquí también puedes [importar el extracto del banco](importar.md) y conciliar.
+Desde aquí puedes [conciliar](movimientos.md#conciliar-comparar-con-tu-banco). En el teléfono, el menú **⋯** de la cuenta también tiene **Importar**, para [traer el extracto del banco](importar.md).
 
 ## Editar una cuenta
 
-Toca el lápiz (**Editar cuenta**). Puedes cambiar el nombre, el número, la fecha de apertura y el saldo inicial. El tipo y la moneda no se pueden cambiar.
+Abre la cuenta y toca **Editar**. En el teléfono está en el menú **⋯**. Puedes cambiar el nombre, el número, la fecha de apertura y el saldo inicial. El tipo y la moneda no se pueden cambiar.
 
 ## Cerrar o eliminar una cuenta
 
-- **Cerrar cuenta**: guarda todo su historial pero ya no acepta movimientos nuevos. En la web solo puedes cerrarla si su saldo es 0.
-- **Eliminar**: solo se puede si la cuenta no tiene movimientos. Si los tiene, ciérrala en lugar de eliminarla.
+- **Cerrar cuenta**: guarda todo su historial, pero ya no acepta movimientos nuevos. Solo puedes cerrarla si su saldo es 0, y después no se puede volver a abrir.
+- **Eliminar cuenta**: solo se puede si la cuenta no tiene movimientos. Si los tiene, ciérrala en lugar de eliminarla.
 
 !!! tip
     Cerrar es mejor que eliminar: tus reportes siguen mostrando lo que pasó con esa cuenta.

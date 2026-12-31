@@ -92,17 +92,19 @@ En el teléfono está en **Más → Ajustes → Respaldo de datos**. En la web, 
 3. Cuenca te pregunta si quieres reemplazar todos los datos. Toca **Reemplazar**.
 
 !!! warning
-    Restaurar **reemplaza** todo lo que tienes en el teléfono por lo que hay en el respaldo. Si tienes espacios sincronizados o compartidos, Cuenca te pide que primero dejes de sincronizarlos.
+    Restaurar **reemplaza** todo lo que tienes en el teléfono por lo que hay en el respaldo.
+
+    Si tienes espacios sincronizados, Cuenca te pide que primero dejes de sincronizarlos. **Antes de hacerlo, exporta un respaldo desde cada uno de tus dispositivos.** Al dejar de sincronizar se borra la copia de la nube, y tus otros dispositivos pueden perder las cuentas y los movimientos de ese espacio. Lee [Dejar de sincronizar un espacio](espacios-compartidos.md#dejar-de-sincronizar-un-espacio).
 
 ### Borrar todo (solo en el teléfono)
 
-**Borrar todos los datos** elimina tus cuentas, movimientos, presupuestos y etiquetas del teléfono. Úsalo solo si quieres empezar de cero. Haz un respaldo antes.
+**Borrar todos los datos** elimina tus cuentas, movimientos, presupuestos y etiquetas del teléfono. Úsalo solo si quieres empezar de cero. Haz un respaldo antes. Si tienes espacios sincronizados, primero tendrás que [dejar de sincronizarlos](espacios-compartidos.md#dejar-de-sincronizar-un-espacio).
 
 ## Privacidad
 
 - En el teléfono, tus datos se guardan en tu dispositivo.
 - Las claves del asistente se quedan solo en tu dispositivo.
-- Si usas [la ubicación](mapa-y-lugares.md), puedes borrarla cuando quieras con **Borrar ubicaciones guardadas**, en **Más → Ajustes**.
+- Si usas [la ubicación](mapa-y-lugares.md), puedes borrar las de tu espacio Personal y las de los espacios que son tuyos y la registran con **Borrar ubicaciones guardadas**, en **Más → Ajustes**. No se puede deshacer. Mira [qué alcanza y qué no](mapa-y-lugares.md#borrar-tus-ubicaciones).
 - Puedes activar o desactivar **Reportes de errores anónimos**. Nunca incluyen montos, títulos, notas ni nombres.
 
 ## Ayuda

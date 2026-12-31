@@ -19,7 +19,7 @@ Para crear una regla:
 3. Elige la acción: **Asignar el presupuesto**, **Agregar las etiquetas** o **Cambiar la persona a**.
 4. Guarda.
 
-Las reglas se aplican en orden. Toca **Ejecutar reglas** para aplicarlas a tus movimientos: antes verás una vista previa, y después puedes deshacer. También se aplican solas cuando [importas un CSV](importar.md). No cambian las transferencias ni lo que ya conciliaste.
+Las reglas se aplican en orden. Toca **Ejecutar reglas** para aplicarlas a tus movimientos: antes verás una vista previa, y después puedes deshacer. También se aplican solas cuando [importas un CSV](importar.md) y, al [cargar un extracto](importar.md#cargar-extracto-en-la-web), completan los movimientos nuevos que Cuenca te propone crear. No cambian las transferencias ni lo que ya conciliaste.
 
 ## Duplicados
 

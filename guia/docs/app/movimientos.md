@@ -187,6 +187,8 @@ Las vistas se guardan en ese navegador.
 !!! tip "¿Eliminaste algo sin querer?"
     Durante unos segundos puedes tocar **Deshacer** en el aviso que aparece.
 
+    La excepción son los pagos, cobros y abonos de un [préstamo](prestamos.md) que todavía tienes: al eliminarlos no hay **Deshacer**, porque Cuenca vuelve a calcular el préstamo. Si eliminas varios movimientos a la vez y uno es de un préstamo, tampoco podrás deshacer los demás.
+
 ## Conciliar: comparar con tu banco
 
 Conciliar es confirmar que el saldo de una cuenta en Cuenca es el mismo que dice tu banco en una fecha. Así sabes que no te falta ni te sobra ningún movimiento. Se hace igual en el teléfono y en la web.

@@ -44,4 +44,7 @@ Para dibujar el mapa necesitas conexión a internet. Sin conexión, la lista de 
 ## Borrar tus ubicaciones
 
 - **Un lugar**: ábrelo y elimínalo desde sus opciones. Tus movimientos conservan su ubicación y sus etiquetas.
-- **Todas las ubicaciones guardadas**: ve a **Más → Ajustes** y toca **Borrar ubicaciones guardadas**. Se borran de los movimientos y programadas de tus espacios, pero no se borra ningún movimiento.
+- **Todas las ubicaciones guardadas**: ve a **Más → Ajustes** y toca **Borrar ubicaciones guardadas**. Se borran de tus movimientos y programadas, pero no se borra ningún movimiento, programada ni lugar.
+
+!!! warning "Qué alcanza y qué no"
+    **Borrar ubicaciones guardadas** solo alcanza tu espacio Personal y los demás espacios que son tuyos y tienen activado **Registrar ubicación**. No borra las de los espacios de otra persona, ni las de un espacio tuyo que lo tenga apagado. **No se puede deshacer.**

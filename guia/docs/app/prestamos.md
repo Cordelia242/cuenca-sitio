@@ -21,6 +21,19 @@ Tus perfiles están en **Más → Ajustes → Perfiles de préstamo** en el tel�
 !!! tip "¿Un préstamo entre amigos, sin interés?"
     Crea un perfil sencillo con **Crear perfil nuevo** y una tasa fija de 0 %. Lo puedes reutilizar para todos tus préstamos entre amigos. Mira la receta [Presté dinero a un amigo](../recetas/preste-dinero-a-un-amigo.md).
 
+## Índices de tasa
+
+Algunos préstamos tienen una tasa que cambia con el tiempo porque sigue una tasa de referencia, como la TRE. En Cuenca, esa referencia se llama **índice**. Solo lo necesitas si tu contrato lo dice.
+
+En el teléfono están en **Más → Ajustes → Índices de tasa**. En la web, en **Organizar → Índices de tasa**.
+
+1. Toca **Nuevo índice** (en el teléfono, el botón **+**).
+2. Escribe el **Nombre del índice**, por ejemplo "TRE". Deja elegido **Manual** y toca **Guardar índice**.
+3. Abre el índice. Escribe desde qué fecha rige el valor y la **Tasa nominal anual (%)**, y toca **Agregar valor**.
+4. Cada vez que cambie la tasa, agrega el valor nuevo. Los anteriores quedan en el **Historial de valores**.
+
+Para que un préstamo lo use, su perfil tiene que tener una tasa **Indexada** a ese índice.
+
 ## Crear un préstamo
 
 === "En el teléfono"
@@ -79,6 +92,8 @@ También puedes pagarla desde el formulario de movimiento: toca **+** y, en **¿
 
 !!! note "Si te equivocaste"
     Elimina el pago desde el préstamo o desde **Movimientos**. Cuenca vuelve a calcular el préstamo como si ese pago no hubiera existido.
+
+    Revisa bien antes de confirmar: esta eliminación no se puede deshacer. Si te equivocas, tendrás que registrar el pago otra vez.
 
 ## Cobrar una cuota (cuando te deben)
 

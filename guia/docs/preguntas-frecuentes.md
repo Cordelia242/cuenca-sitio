@@ -63,7 +63,7 @@
     En el teléfono, en tu dispositivo. Si inicias sesión con tu cuenta de Cuenca, puedes elegir qué espacios guardar también en la nube, para verlos en otros dispositivos y compartirlos. Mira [Dónde se guarda un espacio](app/espacios-compartidos.md#donde-se-guarda-un-espacio).
 
 ??? question "¿Cuenca guarda dónde estoy?"
-    Solo si le das permiso en el teléfono. Entonces guarda dónde registraste cada movimiento, únicamente con la app abierta. En un espacio compartido, las demás personas pueden verlo. Puedes borrarlo cuando quieras. Mira [Mapa y lugares](app/mapa-y-lugares.md).
+    Solo si le das permiso en el teléfono. Entonces guarda dónde registraste cada movimiento, únicamente con la app abierta. En un espacio compartido, las demás personas pueden verlo. Puedes borrar las ubicaciones de tu espacio Personal y de los espacios que son tuyos y las registran. No se puede deshacer. Mira [Borrar tus ubicaciones](app/mapa-y-lugares.md#borrar-tus-ubicaciones).
 
 ??? question "Cambié de teléfono. ¿Cómo paso mis datos?"
     Si usas una cuenta de Cuenca, inicia sesión en el teléfono nuevo y tus espacios sincronizados llegarán solos. Si no, haz un respaldo con **Exportar respaldo (JSON)** en el teléfono viejo y restáuralo con **Importar respaldo** en el nuevo. Mira [Configuración y respaldo](app/configuracion-y-respaldo.md#respaldo).

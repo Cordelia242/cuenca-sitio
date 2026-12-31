@@ -66,7 +66,7 @@ Toca **Importar** (el botón dice cuántos movimientos son). Los movimientos lle
 3. Revisa qué trae cada columna. La próxima vez, Cuenca recordará lo que elegiste para esa cuenta.
 4. Revisa las filas en la tabla. Cuenca te propone qué hacer con cada una:
     - Si **ya está registrada**, no hay nada que hacer.
-    - Si **no existe**, te propone crearla. Puedes ponerle presupuesto ahí mismo.
+    - Si **no existe**, te propone crearla, ya con lo que digan tus [reglas](herramientas.md#reglas). Puedes ponerle presupuesto ahí mismo.
     - Si **existe con algún dato distinto**, te muestra qué cambiaría.
     - Si **se parece a un movimiento tuyo**, tú decides: toca **Es este**, **Crear aparte** o **Asociar con otro**.
 5. Toca **Guardar**. Antes de confirmar verás cuántos movimientos se crean y cuántos se modifican.

@@ -44,6 +44,16 @@ El espacio **Personal** nunca se comparte.
 
 Un espacio compartido siempre se sincroniza.
 
+### Dejar de sincronizar un espacio
+
+!!! warning "Se borra la copia de la nube"
+    Los datos se conservan en el dispositivo donde lo haces, pero se borran de la nube de Cuenca. Tus otros dispositivos pueden perder las cuentas y los movimientos de ese espacio.
+
+1. Primero, [exporta un respaldo](configuracion-y-respaldo.md#hacer-un-respaldo) desde cada uno de tus dispositivos.
+2. Si el espacio es compartido, deja de compartirlo. Las demás personas lo perderán.
+3. Con conexión a internet, edita el espacio. En el teléfono, elige **Solo en este dispositivo** en **Dónde se guarda**. En la web, desactiva **Sincronizar este espacio**.
+4. Lee el aviso y toca **Dejar de sincronizar**.
+
 ## Invitar a alguien
 
 1. Abre el espacio compartido y entra a **Personas**.

@@ -4,7 +4,7 @@ Gastar de más en un presupuesto se llama **sobregasto**. Le pasa a todo el mund
 
 ## Cómo lo ves
 
-Si en "Comida" tenías **Bs 200** y gastaste **Bs 260**, el presupuesto queda en **Bs -60**. Cuenca lo marca como **Sobregastada** y lo muestra en **Inicio**, en la tarjeta **Presupuestos sobregastados**.
+Si en "Comida" tenías **Bs 200** y gastaste **Bs 260**, el presupuesto queda en **Bs -60**. Cuenca lo marca en rojo en tu plan y lo muestra en **Inicio**, en **Necesita atención**, con el texto **Gastaste de más**.
 
 ## Cómo se arregla: cubrir
 
@@ -13,7 +13,9 @@ Si en "Comida" tenías **Bs 200** y gastaste **Bs 260**, el presupuesto queda en
 !!! example "Ejemplo"
     "Comida" está en **Bs -60**. En "Ocio y salidas" tienes **Bs 150**. Tocas **Cubrir** y eliges "Ocio y salidas" como origen. Ahora "Comida" queda en Bs 0 y "Ocio y salidas" en Bs 90.
 
-Si el presupuesto de origen no alcanza para todo, Cuenca cubre una parte y te avisa cuánto falta.
+Si el presupuesto de origen no alcanza para todo, Cuenca cubre una parte. El resto lo puedes cubrir desde otro.
+
+En el teléfono, si todavía tienes dinero en **Disponible para asignar**, la tarjeta de **Inicio** te propone **Cubrir los sobregastos** todos juntos.
 
 ## Qué pasa si no lo cubres
 

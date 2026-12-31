@@ -8,15 +8,16 @@ En el teléfono están en **Más → Reportes**. En la web, en **Análisis → R
 
 - Un **tablero** es una página que junta los gráficos que más consultas. Puedes tener varios: "Mi mes", "Ahorro", "Casa".
 - Cada tablero tiene **gráficos**.
+- Cuenca ya trae un tablero llamado **Resumen**, con tus gastos, tus ingresos y en qué se va tu dinero. Es el **predeterminado**: en la web es el que ves en **Inicio**.
 
 ## Tareas comunes
 
-### Crear tu primer tablero
+### Crear otro tablero
 
 1. Toca **Nuevo tablero** y ponle un nombre.
 2. Toca **Agregar gráfico**.
 
-Puedes renombrar, ordenar o eliminar tus tableros cuando quieras.
+Puedes renombrar, ordenar o eliminar tus tableros cuando quieras. Para que otro sea el principal, elige **Usar como predeterminado** en sus opciones.
 
 ### Usar un reporte listo
 
@@ -43,6 +44,26 @@ Si eliges una combinación que no tiene sentido, Cuenca la ajusta sola y te expl
 
 !!! tip "En la web"
     Cada gráfico tiene **Ver tabla**, **Ver movimientos** y **Exportar CSV**.
+
+### Filtrar todo un tablero (en la web)
+
+Arriba del tablero puedes elegir las cuentas, los grupos y con qué período comparar. Eso cambia todos los gráficos a la vez. Si siempre usas la misma combinación, guárdala con **Marcadores → Guardar marcador…**
+
+También puedes descargar el tablero con **Exportar PDF** o **Exportar imagen (PNG)**.
+
+### Ver un gráfico en la pantalla de inicio del teléfono
+
+En el teléfono, abre las opciones de un gráfico y toca **Agregar a la pantalla de inicio**.
+
+### Usar un paquete de medidas
+
+Los **Paquetes de medidas** responden preguntas concretas sin que armes nada. Por ejemplo, el rendimiento de tu vehículo: cuántos kilómetros haces por litro y cuánto te cuesta cada uno.
+
+1. En **Reportes**, abre **Paquetes de medidas**.
+2. Elige uno y toca **Instalar**.
+3. Elige el presupuesto donde anotas ese gasto, por ejemplo "Gasolina".
+
+Desde entonces, al registrar un gasto en ese presupuesto, Cuenca te pide los datos que necesita, como el kilometraje.
 
 ## Análisis (solo en la web)
 

@@ -25,7 +25,7 @@ Ana crea un presupuesto nuevo, "Regalos", y asigna todo el dinero:
 | Ahorro | Regalos | Bs 200 |
 | | **Total** | **Bs 4.500** |
 
-**Disponible para asignar** queda en Bs 0: **Todo asignado**.
+**Disponible para asignar** queda en Bs 0: todo su sueldo tiene un trabajo.
 
 ## 3. Paga el alquiler
 
@@ -53,13 +53,13 @@ El resto de su plan no se mueve. El mes que viene volverá a apartar para recons
 
 ## 7. La última semana
 
-El mercado sale **Bs 290**, pero en "Comida" solo le quedaban Bs 250. "Comida" queda en **Bs -40** y aparece en **Presupuestos sobregastados**.
+El mercado sale **Bs 290**, pero en "Comida" solo le quedaban Bs 250. "Comida" queda en **Bs -40** y aparece en **Inicio**, en **Necesita atención**.
 
-Ana toca **Cubrir** y saca los Bs 40 de "Ocio y salidas", donde le sobraban Bs 120. "Comida" vuelve a Bs 0.
+Ana abre el presupuesto, toca **Cubrir** y saca los Bs 40 de "Ocio y salidas", donde le sobraban Bs 120. "Comida" vuelve a Bs 0.
 
 ## 8. Fin de mes
 
-Ana mira **Ejecución del mes**: gastó casi todo lo que asignó en vivienda, servicios y comida, y le sobraron **Bs 80** en "Ocio y salidas" y **Bs 50** en "Ropa". Ese dinero pasa solo al mes siguiente en cada presupuesto.
+Ana mira la tarjeta **Este mes** en **Inicio** y recorre su plan: gastó casi todo lo que asignó en vivienda, servicios y comida, y le sobraron **Bs 80** en "Ocio y salidas" y **Bs 50** en "Ropa". Ese dinero pasa solo al mes siguiente en cada presupuesto.
 
 Su lección del mes: Bs 1.000 para comida se quedan cortos. El próximo mes le asignará **Bs 1.050** y bajará un poco "Ocio y salidas".
 

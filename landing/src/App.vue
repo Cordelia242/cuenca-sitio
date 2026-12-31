@@ -9,6 +9,7 @@ import HowItWorksSection from './components/HowItWorksSection.vue'
 import PlansSection from './components/PlansSection.vue'
 import CtaSection from './components/CtaSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import ShapeSprite from './components/mock/ShapeSprite.vue'
 import { useReveal } from './composables/useReveal'
 
 useReveal()
@@ -16,6 +17,7 @@ useReveal()
 
 <template>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <ShapeSprite />
   <SiteHeader />
   <main id="contenido">
     <HeroSection />

@@ -1,30 +1,28 @@
 <script setup lang="ts">
-import AppIcon from './AppIcon.vue'
+import ShapeIcon, { type Tone } from './ShapeIcon.vue'
 import type { IconName } from './icons'
+import type { ShapeName } from './shapes'
 
-// One row of the app's lists: icon tile + title + subtitle, amount and account on the right.
+// One movement of the app's lists: shape with the icon of its budget, title and detail, and the amount on the right.
 defineProps<{
   icon: IconName
-  tone: 'green' | 'blue' | 'yellow' | 'violet' | 'neutral'
+  shape: ShapeName
+  tone: Tone
   title: string
   subtitle: string
   amount: string
-  account?: string
   income?: boolean
 }>()
 </script>
 
 <template>
   <div class="row">
-    <span class="tile" :class="tone"><AppIcon :name="icon" /></span>
+    <ShapeIcon class="lead" :icon="icon" :shape="shape" :tone="tone" />
     <span class="text">
       <span class="t">{{ title }}</span>
       <span class="s">{{ subtitle }}</span>
     </span>
-    <span class="right">
-      <span class="amount num" :class="{ income }">{{ amount }}</span>
-      <span v-if="account" class="s">{{ account }}</span>
-    </span>
+    <span class="amount num" :class="{ income }">{{ amount }}</span>
   </div>
 </template>
 
@@ -32,60 +30,46 @@ defineProps<{
 .row {
   display: flex;
   align-items: center;
-  gap: 0.85em;
-  padding: 0.8em 0.95em;
+  gap: calc(12 * var(--dp));
+  padding: calc(12 * var(--dp));
 }
 
-.row + .row {
-  border-top: 1px solid var(--line);
-}
-
-.tile {
-  width: 2.6em;
-  height: 2.6em;
-  border-radius: 0.75em;
-}
-
-.tile svg {
-  width: 1.3em;
-  height: 1.3em;
-}
-
-.text,
-.right {
-  display: grid;
-  gap: 0.15em;
-  min-width: 0;
+.lead {
+  --lado: calc(40 * var(--dp));
 }
 
 .text {
+  display: grid;
   flex: 1;
+  min-width: 0;
 }
 
-.right {
-  justify-items: end;
-}
-
-.t {
+.t,
+.s {
   overflow: hidden;
-  font-family: var(--font-ui);
-  font-weight: 600;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
+.t,
+.amount {
+  font-size: calc(14 * var(--dp));
+  font-weight: var(--peso-titulo);
+  line-height: calc(20 * var(--dp));
+}
+
 .s {
-  color: var(--muted);
-  font-size: 0.86em;
-  white-space: nowrap;
+  color: var(--md-on-surface-variant);
+  font-size: calc(12 * var(--dp));
+  font-weight: var(--peso-medio);
+  line-height: calc(16 * var(--dp));
 }
 
 .amount {
-  font-weight: 600;
   white-space: nowrap;
 }
 
 .income {
-  color: var(--income);
+  color: var(--ingreso);
 }
 </style>

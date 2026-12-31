@@ -27,11 +27,11 @@ watch(inView, (seen) => {
         </svg>
         <h2 id="cta-title">Empieza a darle trabajo a tu <em>dinero</em></h2>
         <div class="ctas">
-          <a class="btn on-dark-primary" :href="appUrl">
+          <a class="btn on-panel-filled" :href="appUrl">
             Abrir Cuenca
             <AppIcon class="arrow" name="arrowRight" />
           </a>
-          <a class="btn on-dark-secondary" :href="guideUrl">Lee la guía</a>
+          <a class="btn on-panel-outlined" :href="guideUrl">Lee la guía</a>
         </div>
       </div>
     </div>
@@ -43,6 +43,7 @@ watch(inView, (seen) => {
   padding-block: clamp(4rem, 9vw, 8rem);
 }
 
+/* The main card of Planes at page scale: `primary` surface with its action inverted. */
 .panel {
   position: relative;
   display: grid;
@@ -50,9 +51,9 @@ watch(inView, (seen) => {
   gap: var(--s8);
   padding: clamp(3.5rem, 9vw, 7rem) var(--s6);
   overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: var(--header-surface);
-  color: var(--on-header);
+  border-radius: clamp(var(--forma-xl), 5vw, 3.5rem);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
   text-align: center;
 }
 
@@ -62,7 +63,9 @@ watch(inView, (seen) => {
 }
 
 .panel h2 em {
-  color: #f0b34b;
+  color: inherit;
+  text-decoration: underline wavy 0.05em;
+  text-underline-offset: 0.16em;
 }
 
 .streams {
@@ -74,7 +77,8 @@ watch(inView, (seen) => {
 }
 
 .streams rect {
-  stroke: rgb(255 255 255 / 0.08);
+  stroke: currentColor;
+  stroke-opacity: 0.1;
   stroke-width: 1.2;
 }
 
@@ -86,33 +90,24 @@ watch(inView, (seen) => {
   gap: var(--s3);
 }
 
-.on-dark-primary {
-  background: var(--on-header);
-  color: var(--header-surface);
+.on-panel-filled {
+  --fondo: var(--md-on-primary);
+  --tinta: var(--md-primary);
 }
 
-.on-dark-primary:hover {
-  --btn-y: -2px;
-  background: #ffffff;
-}
-
-.on-dark-secondary {
-  border-color: rgb(255 255 255 / 0.25);
-  color: var(--on-header);
-}
-
-.on-dark-secondary:hover {
-  --btn-y: -2px;
-  border-color: rgb(255 255 255 / 0.6);
+.on-panel-outlined {
+  --fondo: var(--md-primary);
+  --tinta: var(--md-on-primary);
+  border-color: currentColor;
 }
 
 :focus-visible {
-  outline-color: var(--on-header);
+  outline-color: var(--md-on-primary);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .armed .streams rect {
-    stroke-dasharray: 1;
+    stroke-dasharray: 1.02;
     animation: stream 1.8s var(--ease-in-out) both;
   }
 
@@ -130,7 +125,7 @@ watch(inView, (seen) => {
 
   @keyframes stream {
     from {
-      stroke-dashoffset: 1;
+      stroke-dashoffset: 1.02;
     }
     to {
       stroke-dashoffset: 0;

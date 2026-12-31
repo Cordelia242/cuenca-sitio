@@ -136,7 +136,7 @@ const faqs = [
 </script>
 
 <template>
-  <section id="planes" class="section plans" aria-labelledby="planes-title">
+  <section id="planes" class="section tonal" aria-labelledby="planes-title">
     <div class="container">
       <div class="section-head" data-reveal>
         <p class="label">Planes</p>
@@ -151,6 +151,7 @@ const faqs = [
       <ul class="cards">
         <li v-for="(card, i) in cards" :key="card.id" data-reveal :style="{ '--i': i }">
           <article class="plan-card" :class="card.id" :aria-labelledby="`plan-${card.id}`">
+            <svg v-if="card.id === 'familiar'" class="burst" aria-hidden="true"><use href="#forma-estallido" /></svg>
             <h3 :id="`plan-${card.id}`">{{ card.name }}</h3>
             <p class="audience">{{ card.audience }}</p>
             <p class="price num">{{ card.price }}</p>
@@ -222,7 +223,7 @@ const faqs = [
 
       <div class="block" data-reveal>
         <h3>Preguntas frecuentes</h3>
-        <div class="faqs">
+        <div class="faqs segmentada">
           <details v-for="f in faqs" :key="f.q">
             <summary>{{ f.q }}</summary>
             <p>{{ f.a }}</p>
@@ -235,11 +236,6 @@ const faqs = [
 
 
 <style scoped>
-.plans {
-  border-block: 1px solid var(--line);
-  background: var(--sunken);
-}
-
 .cards {
   display: grid;
   gap: var(--s4);
@@ -263,46 +259,46 @@ const faqs = [
   display: flex;
   flex: 1;
   flex-direction: column;
+  position: relative;
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  background: var(--surface);
-  transition:
-    transform var(--dur-3) var(--ease-out),
-    box-shadow var(--dur-3) var(--ease-out);
+  overflow: hidden;
+  border: var(--borde-tarjeta);
+  border-radius: var(--forma-xl);
+  background: var(--md-surface-container-lowest);
+  box-shadow: var(--sombra-tarjeta);
 }
 
-.plan-card:hover {
-  box-shadow: var(--shadow-raised);
-  transform: translateY(-3px);
-}
-
-/* The shared plan uses the app's dark balance-card surface, in both themes. */
+/* The shared plan uses the app's highlighted card: `primary-container` with the burst in its corner. */
 .plan-card.familiar {
-  border-color: var(--header-surface);
-  background: var(--header-surface);
-  color: var(--on-header);
+  border-color: transparent;
+  background: var(--md-primary-container);
+  box-shadow: none;
+  color: var(--md-on-primary-container);
 }
 
 .plan-card.familiar .audience,
-.plan-card.familiar .features {
-  color: var(--on-header-muted);
+.plan-card.familiar .why,
+.plan-card.familiar .features svg {
+  color: inherit;
 }
 
 .plan-card.familiar .features {
-  border-top-color: rgb(255 255 255 / 0.14);
-}
-
-.plan-card.familiar .features span {
-  color: var(--on-header);
+  border-top-color: color-mix(in srgb, currentColor 24%, transparent);
 }
 
 .plan-card.familiar .status {
-  border-color: rgb(255 255 255 / 0.3);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
 }
 
-.plan-card.familiar .why {
-  color: #f0b34b;
+.burst {
+  position: absolute;
+  top: -6rem;
+  right: -5rem;
+  width: 15rem;
+  height: 15rem;
+  fill: var(--md-primary);
+  opacity: 0.13;
 }
 
 /* Subgrid lines up name, price, status and features across the cards. */
@@ -345,22 +341,21 @@ const faqs = [
 }
 
 .plan-card h3 {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 400;
+  font-size: var(--texto-headline);
+  font-weight: var(--peso-negrita);
   letter-spacing: -0.01em;
 }
 
 .audience {
   margin-top: var(--s2);
-  color: var(--ink-2);
-  font-size: 0.98rem;
+  color: var(--md-on-surface-variant);
+  font-size: var(--texto-body-md);
 }
 
 .price {
   margin-top: var(--s5);
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: var(--peso-titulo);
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -370,18 +365,18 @@ const faqs = [
   justify-self: start;
   margin-top: var(--s4);
   padding: 0.3rem 0.85rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  font-weight: 600;
+  border-radius: var(--forma-completa);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-size: var(--texto-label-lg);
+  font-weight: var(--peso-titulo);
 }
 
 .why {
   margin-top: var(--s4);
-  color: var(--amber);
-  font-size: 0.95rem;
-  font-weight: 500;
+  color: var(--md-primary);
+  font-size: var(--texto-body-md);
+  font-weight: var(--peso-medio);
 }
 
 .features {
@@ -390,9 +385,9 @@ const faqs = [
   gap: 0.6rem;
   margin: var(--s5) 0 0;
   padding: var(--s5) 0 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--md-outline-variant);
   list-style: none;
-  font-size: 0.97rem;
+  font-size: var(--texto-body-md);
 }
 
 .features li {
@@ -405,7 +400,7 @@ const faqs = [
   width: 1.15rem;
   height: 1.15rem;
   margin-top: 0.2rem;
-  color: var(--amber-fill);
+  color: var(--md-primary);
 }
 
 .selfhost {
@@ -416,21 +411,18 @@ const faqs = [
   gap: var(--s4) var(--s7);
   margin-top: var(--s4);
   padding: clamp(1.25rem, 3vw, 1.75rem);
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-xl);
-  background: var(--surface);
+  border-radius: var(--forma-xl);
+  background: var(--md-surface-container-high);
 }
 
 .selfhost h3 {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 400;
+  font-size: var(--texto-title-lg);
 }
 
 .selfhost p:not(.status) {
   max-width: 62ch;
   margin-top: var(--s1);
-  color: var(--ink-2);
+  color: var(--md-on-surface-variant);
 }
 
 .selfhost .status {
@@ -439,9 +431,8 @@ const faqs = [
 
 .compare-title,
 .block > h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 2.5vw + 1rem, 2.75rem);
-  font-weight: 400;
+  font-size: var(--texto-headline);
+  font-weight: var(--peso-negrita);
   letter-spacing: -0.01em;
 }
 
@@ -452,30 +443,30 @@ const faqs = [
 .table-wrap {
   margin-top: var(--s6);
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  border: var(--borde-tarjeta);
+  border-radius: var(--forma-lg-ampliada);
+  background: var(--md-surface-container-lowest);
 }
 
 table {
   width: 100%;
   min-width: 44rem;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: var(--texto-body-md);
   line-height: 1.5;
 }
 
 caption {
   padding: var(--s5) var(--s5) 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+  color: var(--md-on-surface-variant);
+  font-size: var(--texto-label-lg);
   text-align: left;
 }
 
 th,
 td {
   padding: 0.95rem 1.1rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--md-outline-variant);
   text-align: left;
   vertical-align: top;
 }
@@ -490,7 +481,7 @@ tbody tr {
 
 tbody tr:hover,
 tbody tr:hover th {
-  background: var(--sunken);
+  background: var(--md-surface-container-low);
 }
 
 thead th,
@@ -502,28 +493,26 @@ thead th,
 tbody th {
   position: sticky;
   left: 0;
-  background: var(--surface);
-  font-family: var(--font-ui);
-  font-weight: 600;
+  background: var(--md-surface-container-lowest);
+  font-weight: var(--peso-titulo);
   transition: background-color var(--dur-2) var(--ease-out);
 }
 
 td {
-  color: var(--ink-2);
+  color: var(--md-on-surface-variant);
 }
 
 .plan-name {
   display: block;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 400;
+  font-size: var(--texto-title-lg);
+  font-weight: var(--peso-titulo);
 }
 
 .plan-summary {
   display: block;
   margin-top: var(--s1);
-  color: var(--muted);
-  font-size: 0.85rem;
+  color: var(--md-on-surface-variant);
+  font-size: var(--texto-label-lg);
   font-weight: 400;
 }
 
@@ -531,18 +520,17 @@ td {
   display: inline-block;
   margin-top: 0.35rem;
   padding: 0.1rem 0.6rem;
-  border-radius: var(--radius-pill);
-  background: var(--amber-soft);
-  color: var(--amber);
-  font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  font-weight: 600;
+  border-radius: var(--forma-completa);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-size: var(--texto-label-md);
+  font-weight: var(--peso-titulo);
 }
 
 .hint {
   margin-top: var(--s3);
-  color: var(--muted);
-  font-size: 0.9rem;
+  color: var(--md-on-surface-variant);
+  font-size: var(--texto-label-lg);
 }
 
 @media (min-width: 1000px) {
@@ -566,23 +554,13 @@ td {
 
 .scenario {
   padding: var(--s6);
-  border-radius: var(--radius-lg);
-  transition:
-    transform var(--dur-3) var(--ease-out),
-    border-color var(--dur-2) var(--ease-out);
-}
-
-.scenario:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-3px);
 }
 
 .tag {
-  color: var(--amber);
-  font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  color: var(--md-primary);
+  font-size: var(--texto-label-md);
+  font-weight: var(--peso-titulo);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -593,27 +571,28 @@ h4 {
 
 .scenario p:last-child {
   margin-top: var(--s2);
-  color: var(--ink-2);
-  font-size: 0.98rem;
+  color: var(--md-on-surface-variant);
+  font-size: var(--texto-body-md);
 }
 
 .faqs {
-  display: grid;
-  gap: var(--s3);
   max-width: 52rem;
   margin-top: var(--s6);
 }
 
-details {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  transition: border-color var(--dur-2) var(--ease-out);
+.faqs > details {
+  --extremo: var(--forma-lg-ampliada);
+  overflow: hidden;
 }
 
-details:hover,
-details[open] {
-  border-color: var(--line-strong);
+/* The outline goes inside, since the row clips its corners. */
+summary:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--forma-lg);
+}
+
+summary:hover {
+  background: color-mix(in srgb, currentColor var(--capa-hover), transparent);
 }
 
 summary {
@@ -623,8 +602,7 @@ summary {
   gap: var(--s4);
   padding: var(--s4) var(--s5);
   cursor: pointer;
-  font-family: var(--font-ui);
-  font-weight: 600;
+  font-weight: var(--peso-titulo);
   list-style: none;
 }
 
@@ -650,7 +628,7 @@ details[open] summary::after {
 
 details p {
   padding: 0 var(--s5) var(--s5);
-  color: var(--ink-2);
+  color: var(--md-on-surface-variant);
 }
 
 /* Height animation for the answers where the browser supports it; elsewhere they open instantly. */
@@ -673,11 +651,6 @@ details p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .plan-card:hover,
-  .scenario:hover {
-    transform: none;
-  }
-
   details::details-content {
     transition: none;
   }

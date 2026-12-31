@@ -65,8 +65,8 @@ onBeforeUnmount(() => {
       </nav>
       <div class="actions">
         <ThemeToggle />
-        <a class="btn btn-secondary guide" :href="guideUrl">Lee la guía</a>
-        <a class="btn btn-primary" :href="appUrl">Abrir Cuenca</a>
+        <a class="btn btn-tonal guide" :href="guideUrl">Lee la guía</a>
+        <a class="btn btn-filled" :href="appUrl">Abrir Cuenca</a>
       </div>
     </div>
     <span class="progress" aria-hidden="true"></span>
@@ -74,19 +74,17 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* M3 top app bar: it changes tone, not elevation, once the page scrolls under it. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid transparent;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  transition: border-color var(--dur-3) var(--ease-out);
+  background: var(--md-surface);
+  transition: background-color var(--dur-3) var(--ease-out);
 }
 
 .site-header.scrolled {
-  border-bottom-color: var(--line);
+  background: var(--md-surface-container);
 }
 
 .bar {
@@ -119,9 +117,6 @@ onBeforeUnmount(() => {
 .anchors {
   position: relative;
   padding: 0.25rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
 }
 
 .anchors ul {
@@ -137,8 +132,8 @@ onBeforeUnmount(() => {
   top: 0.25rem;
   bottom: 0.25rem;
   left: 0.25rem;
-  border-radius: var(--radius-pill);
-  background: var(--soft);
+  border-radius: var(--forma-completa);
+  background: var(--md-secondary-container);
   opacity: 0;
   transition:
     transform var(--dur-3) var(--ease-out),
@@ -153,9 +148,9 @@ onBeforeUnmount(() => {
 .anchors a {
   position: relative;
   display: block;
-  padding: 0.4rem 0.7rem;
-  border-radius: var(--radius-pill);
-  color: var(--muted);
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--forma-completa);
+  color: var(--md-on-surface-variant);
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
@@ -164,7 +159,7 @@ onBeforeUnmount(() => {
 
 .anchors a:hover,
 .anchors a[aria-current] {
-  color: var(--ink);
+  color: var(--md-on-secondary-container);
 }
 
 .actions {
@@ -175,8 +170,8 @@ onBeforeUnmount(() => {
 
 .btn {
   min-height: 2.5rem;
-  padding: 0.45rem 1rem;
-  font-size: 0.92rem;
+  padding: 0.45rem 1.1rem;
+  font-size: var(--texto-label-lg);
 }
 
 .guide {
@@ -209,10 +204,10 @@ onBeforeUnmount(() => {
 .progress {
   position: absolute;
   right: 0;
-  bottom: -1px;
+  bottom: 0;
   left: 0;
-  height: 2px;
-  background: var(--amber-fill);
+  height: 3px;
+  background: var(--md-primary);
   transform: scaleX(0);
   transform-origin: left;
 }

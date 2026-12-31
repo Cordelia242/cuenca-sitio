@@ -2,18 +2,21 @@
 
 El **paquete del servidor** es una carpeta con la configuración de Docker Compose y los scripts para instalar, actualizar, respaldar, restaurar y diagnosticar. Se llama `cuenca-selfhosted-<versión>`.
 
-## Descargarlo
+## Cómo se entrega
 
-1. Entra en la página de [versiones publicadas](https://github.com/Cordelia242/cuenca-selfhosted/releases) y descarga los dos archivos de la última: `cuenca-selfhosted-<versión>.tar.gz` y `cuenca-selfhosted-<versión>.tar.gz.sha256`.
-2. Comprueba la descarga, descomprímela y entra en su carpeta. Cambia `<versión>` por la que descargaste:
+<!-- EDITAR: cuando el autohospedaje se anuncie como disponible, reemplaza este bloque con la dirección de descarga del paquete. -->
+!!! info "Dónde descargar"
+    **Todavía no está disponible.** Los enlaces de descarga aparecerán aquí cuando lo esté.
 
-    ```sh
-    sha256sum -c cuenca-selfhosted-<versión>.tar.gz.sha256
-    tar -xzf cuenca-selfhosted-<versión>.tar.gz
-    cd cuenca-selfhosted-<versión>
-    ```
+El paquete se entrega en un archivo `cuenca-selfhosted-<versión>.tar.gz`, junto con su `.sha256` para comprobarlo. Con los dos archivos en la misma carpeta, y con tu versión en lugar de `<versión>`:
 
-La **imagen del gateway** (el servicio que recibe los cambios de los dispositivos) está publicada en `ghcr.io/cordelia242/cuenca-gateway`. El instalador descarga la que corresponde a la versión de tu paquete.
+```sh
+sha256sum -c cuenca-selfhosted-<versión>.tar.gz.sha256
+tar -xzf cuenca-selfhosted-<versión>.tar.gz
+cd cuenca-selfhosted-<versión>
+```
+
+El instalador descarga la **imagen del gateway** (el servicio que recibe los cambios de los dispositivos) que corresponde a la versión de tu paquete.
 
 ## Qué trae el paquete
 

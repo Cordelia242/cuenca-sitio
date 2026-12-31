@@ -34,7 +34,6 @@ El espacio **Personal** nunca se comparte.
 
     - **Solo en este dispositivo**: los datos no salen de tu teléfono. No necesitas cuenta, pero no los verás en otros dispositivos.
     - **En la nube**: el espacio se guarda en tu cuenta y se mantiene al día en todos tus dispositivos.
-    - Tu servidor propio, con su nombre: aparece si registraste uno en **Más → Servidores propios**. Es para quien [aloja su propio servidor](../autohospedaje/index.md).
 
     Puedes cambiarlo después al editar el espacio. Mientras se mueve, el espacio se puede ver, pero no editar.
 
@@ -67,8 +66,6 @@ Si te equivocaste, toca **Revocar invitación**.
 1. En **Espacios**, toca **Unirme con un código**.
 2. Pega el **Código de invitación** que te enviaron.
 3. Toca **Unirme**.
-
-Si el espacio está en el servidor propio de otra persona, Cuenca te avisa antes de entrar. Quien opera ese servidor puede leer los datos del espacio. Si confías en esa persona, toca **Aceptar y unirme**.
 
 ## Quién puede hacer qué
 

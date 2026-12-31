@@ -4,7 +4,7 @@
 
 ## Pasar a una versión nueva
 
-1. [Descarga el paquete nuevo](conseguir-el-paquete.md#descargarlo) y su `.sha256` en una carpeta aparte.
+1. Consigue el [paquete nuevo](conseguir-el-paquete.md) y su `.sha256`, y ponlos en una carpeta aparte.
 2. Comprueba la descarga y descomprímela sobre la carpeta de tu instalación. Tu `.env`, tus respaldos y tus datos se conservan:
 
     ```sh
@@ -19,9 +19,6 @@
     ./actualizar.sh
     curl -fsS https://cuenca.example.com/cuenca/v1/info
     ```
-
-!!! tip "Actualiza primero el servidor y después la app"
-    Si la app necesita una versión más nueva del servidor, te avisa con **Servidor desactualizado** en **Más → Servidores propios**. Nada se pierde: los cambios esperan en cada dispositivo y se suben solos cuando actualizas.
 
 ## Qué hace, en orden
 

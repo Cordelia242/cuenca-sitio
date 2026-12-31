@@ -8,7 +8,10 @@ En estos pasos usamos el dominio de ejemplo `cuenca.example.com`. Cámbialo por 
 
 1. Crea un registro DNS `A` o `AAAA` de tu dominio hacia la IP pública del equipo.
 2. Abre los puertos 80 y 443 hacia el equipo.
-3. Ten a mano el **servidorId**: el identificador que te da la app de Cuenca al [registrar la dirección de tu servidor](#registrar-el-servidor-en-la-app) (`https://cuenca.example.com`). El instalador lo pide.
+3. Ten a mano el **servidorId**: el identificador que te da la app de Cuenca al registrar la dirección de tu servidor (`https://cuenca.example.com`). El instalador lo pide.
+
+!!! warning "Registrar el servidor en la app: todavía no está disponible"
+    Sin ese registro no puedes completar la instalación. Lee antes [en qué estado está el autohospedaje](index.md).
 
 ## Instalar paso a paso
 
@@ -120,21 +123,10 @@ El instalador igual te pide un servidorId. No uses `--local` en la carpeta de un
 
 ## Registrar el servidor en la app
 
-1. En el teléfono, con tu cuenta de Cuenca abierta, ve a **Más → Servidores propios**.
-2. Escribe la **URL del servidor** (por ejemplo, `https://cuenca.example.com`) y, si quieres, un nombre. Toca **Registrar servidor**.
-3. Copia el id que aparece en la tarjeta del servidor, o envíalo a quien lo opera con **Compartir id**. Ese es tu servidorId.
-4. Escribe ese servidorId en el servidor: es una de las preguntas del instalador. Si ya lo instalaste, ejecuta `./instalar.sh --servidores <servidorId>`.
-5. Cuando el servidor esté en marcha, vuelve a la app y toca **Verificar**. La app consulta tu servidor y, si encuentra tu servidorId, lo marca como **Verificado**.
+!!! warning "Todavía no está disponible"
+    Cuando lo esté, esta sección explicará cómo registrar tu servidor y guardar un espacio en él, paso a paso.
 
-El servidor rechaza los permisos de cualquier servidorId que no esté en su lista.
-
-## Guardar un espacio en tu servidor
-
-1. En el teléfono, crea un espacio o edita uno que ya tengas.
-2. En **Dónde se guarda**, elige tu servidor.
-3. Lee el aviso: quien opera el servidor puede leer los datos. Si estás de acuerdo, toca **Aceptar y guardar allí**.
-
-Mientras el espacio se mueve, se puede ver, pero no editar. Para guardar un espacio **compartido** en tu servidor, créalo primero y muévelo después desde **Editar espacio**.
+El registro te dará un servidorId, que se escribe en el servidor con `./instalar.sh --servidores <servidorId>`. El servidor rechaza los permisos de cualquier servidorId que no esté en su lista.
 
 ## Siguiente paso
 

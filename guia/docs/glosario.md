@@ -81,9 +81,6 @@
 **Respaldo**
 :   Un archivo con todos tus datos para guardarlos o pasarlos a otro dispositivo.
 
-**Servidor propio**
-:   Un servidor que instalas tú, o alguien de tu confianza, para guardar ahí los espacios en lugar de la nube de Cuenca.
-
 **Sobregasto**
 :   Cuando gastas más de lo que tenía un presupuesto y queda en negativo.
 

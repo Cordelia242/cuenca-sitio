@@ -75,7 +75,7 @@
     No. Si pagas un gasto compartido con una cuenta personal, solo ven "Cuenta Personal de" tu nombre, sin nombre de cuenta ni saldo.
 
 ??? question "¿Puedo guardar mis datos en un servidor propio?"
-    Sí. Instalas el servidor, lo registras en el teléfono en **Más → Servidores propios** y eliges ese servidor en **Dónde se guarda**, al crear o editar un espacio. Los movimientos, las cuentas y los presupuestos de esos espacios viven en tu servidor. La nube de Cuenca guarda tu cuenta, las personas de cada espacio y en qué servidor vive cada uno. Mira [Autohospedaje](autohospedaje/index.md).
+    Todavía no está disponible. Cuando lo esté, los movimientos, las cuentas y los presupuestos de esos espacios vivirán en tu servidor. La nube de Cuenca guardará tu cuenta, las personas de cada espacio y en qué servidor vive cada uno. Mira [Autohospedaje](autohospedaje/index.md).
 
 ??? question "Si alguien aloja mi espacio en su servidor, ¿puede ver mis datos?"
     Sí. Quien opera un servidor puede leer todos los datos de los espacios que aloja. Únete solo a espacios alojados en servidores de personas en las que confías. Mira [Autohospedaje](autohospedaje/index.md).

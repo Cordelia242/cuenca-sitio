@@ -9,8 +9,9 @@
       content="Cuenca es un presupuesto personal local-first: asigna cada boliviano antes de gastarlo y sabes cuánto te queda. App para Android y cliente web."
     />
     <link rel="canonical" href="https://cuenca.app/" />
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <!-- %SURFACE_*% comes from --md-surface in src/styles/tokens.css (vite.config.ts). -->
+    <meta name="theme-color" data-tema="light" content="%SURFACE_LIGHT%" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" data-tema="dark" content="%SURFACE_DARK%" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_BO" />
     <meta property="og:site_name" content="Cuenca" />

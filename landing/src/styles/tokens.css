@@ -1,82 +1,83 @@
 /*
- * Design tokens of the site. Values come from the app's design system ("Saldo"):
- * cuenca/src/compartido/ui/tokens.ts (GRIS, AMBAR, SEMANTIC, radios, tipografia) and
- * web/src/compartido/diseno/tokens.css. Components consume only these variables; no literal colours elsewhere.
+ * Design tokens of the site: the single file with colour values, shared by the landing and the guide (guia/docs/stylesheets/tokens.css
+ * is a symlink to this file). Components consume only these variables.
  *
- * Theme: light by default, dark from `prefers-color-scheme` unless the visitor chose a theme with the toggle,
- * which sets `data-theme` on <html>. The dark block is repeated for both cases.
+ * Source of truth: the app (repository `cuenca`, Material 3 Expressive). Names match its web tokens.
+ * - Colour roles: `generarPaleta(estiloPorId(ESTILO_POR_DEFECTO), oscuro)` in packages/core/src/compartido/apariencia, the «ambar»
+ *   style (seed #F59E0B). Copy its output when the app changes it; do not adjust a role by hand.
+ * - Type, shape, spacing and elevation: cuenca/src/compartido/ui/tokens.ts and web/src/compartido/diseno/tokens.css.
+ *
+ * Theme: every role is `light-dark(light, dark)` and follows `color-scheme`: the system's by default, or the one chosen with the
+ * toggle, which sets `data-theme` on <html>. The guide sets it from Material's `data-md-color-scheme`.
  */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  /* Surfaces (GRIS) */
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --sunken: #f1f1f1;
-  --soft: #ededed;
-  --line: #e4e4e4;
-  --line-strong: #bdbdbd;
+  /* Material 3 colour roles */
+  --md-primary: light-dark(#855300, #ffb95f);
+  --md-on-primary: light-dark(#ffffff, #472a00);
+  --md-primary-container: light-dark(#ffddb8, #653e00);
+  --md-on-primary-container: light-dark(#653e00, #ffddb8);
+  --md-secondary-container: light-dark(#fcddbd, #57432b);
+  --md-on-secondary-container: light-dark(#57432b, #fcddbd);
+  --md-tertiary-container: light-dark(#d7e9b9, #3d4c28);
+  --md-on-tertiary-container: light-dark(#3d4c28, #d7e9b9);
+  --md-surface: light-dark(#fff8f4, #17130e);
+  --md-surface-container-lowest: light-dark(#ffffff, #110d09);
+  --md-surface-container-low: light-dark(#fcf2ea, #1f1b16);
+  --md-surface-container: light-dark(#f6ece4, #231f1a);
+  --md-surface-container-high: light-dark(#f1e6de, #2e2924);
+  --md-surface-container-highest: light-dark(#ebe1d9, #39342f);
+  --md-on-surface: light-dark(#1f1b16, #ebe1d9);
+  --md-on-surface-variant: light-dark(#504539, #d4c4b5);
+  --md-outline: light-dark(#827568, #9c8e80);
+  --md-outline-variant: light-dark(#d4c4b5, #504539);
+  --md-inverse-surface: light-dark(#352f2a, #ebe1d9);
+  --md-inverse-on-surface: light-dark(#f9efe7, #352f2a);
+  --md-inverse-primary: light-dark(#ffb95f, #855300);
 
-  /* Text */
-  --ink: #111111;
-  --ink-2: #555555;
-  --muted: #6b6b6b;
+  /* Roles of the app that Material does not define: income and the envelope groups (soft background + ink) */
+  --ingreso: light-dark(#1d7a46, #4cc38a);
+  --grupo-amarillo-fondo: light-dark(#fdf5d8, #352a0b);
+  --grupo-amarillo-tinta: light-dark(#8a6100, #f2c94c);
+  --grupo-verde-fondo: light-dark(#e3f6ea, #12301f);
+  --grupo-verde-tinta: light-dark(#12733c, #6fd69a);
+  --grupo-azul-fondo: light-dark(#e7f0fe, #14243f);
+  --grupo-azul-tinta: light-dark(#2559c2, #8db4ff);
+  --grupo-violeta-fondo: light-dark(#f1e9fd, #2a1a40);
+  --grupo-violeta-tinta: light-dark(#7a3db8, #c9a6f5);
 
-  /* Primary action: ink, as in the app (black button, white label) */
-  --primary: #111111;
-  --primary-hover: #333333;
-  --on-primary: #ffffff;
+  /* Brand «Aguayo»: four stepped stripes, always in this order. The wordmark uses the indigo stripe on light and paper on dark. */
+  --marca-magenta: light-dark(#c0395e, #e45c80);
+  --marca-naranja: light-dark(#d06a1f, #f29a4a);
+  --marca-verde: light-dark(#2f8a5b, #46b57c);
+  --marca-anil: light-dark(#2e3a8f, #8c9bf2);
+  --marca-texto: light-dark(#2e3a8f, #f4ecdf);
 
-  /* Dark header surface: always dark, also in dark mode (app's `fondoEncabezado`) */
-  --header-surface: #111111;
-  --on-header: #fafafa;
-  --on-header-muted: #a1a1a1;
+  /* Phone frame of the mock-ups: dark in both themes */
+  --marco-telefono: light-dark(var(--md-inverse-surface), var(--md-surface-container-highest));
 
-  /* Brand "Aguayo": four stepped stripes, always in this order (magenta, orange, green, indigo).
-     The wordmark text uses the indigo stripe on light surfaces and paper on dark ones. */
-  --brand-1: #c0395e;
-  --brand-2: #d06a1f;
-  --brand-3: #2f8a5b;
-  --brand-4: #2e3a8f;
-  --brand-wordmark: #2e3a8f;
+  /* Cards: soft shadow on light, hairline border on dark, as in the app's `Tarjeta` */
+  --borde-tarjeta: 1px solid light-dark(transparent, var(--md-outline-variant));
+  --sombra-tarjeta: 0 4px 16px light-dark(rgb(0 0 0 / 0.06), transparent);
+  --sombra-elevada: 0 8px 24px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.4));
+  --sombra-telefono: 0 40px 80px -32px light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.7));
 
-  /* Amber accent: text-safe ink (>= 4.5:1 on light surfaces), chart fill and soft background */
-  --amber: #935400;
-  --amber-fill: #b8770a;
-  --amber-soft: #f6ead4;
+  /* Shape scale (corner radius) */
+  --forma-xs: 4px;
+  --forma-sm: 8px;
+  --forma-md: 12px;
+  --forma-lg: 16px;
+  --forma-lg-ampliada: 20px;
+  --forma-xl: 28px;
+  --forma-completa: 999px;
 
-  /* Money semantics */
-  --income: #1d7a46;
-  --income-soft: #e0f0e6;
-  --expense: #b93426;
-  --transfer: #3e6a8f;
+  /* State layers: opacity of the content colour over its container */
+  --capa-hover: 8%;
+  --capa-presion: 10%;
 
-  /* Icon tiles (app's group colours: soft background + ink) */
-  --tile-green-bg: #e3f6ea;
-  --tile-green: #12733c;
-  --tile-blue-bg: #e7f0fe;
-  --tile-blue: #2559c2;
-  --tile-yellow-bg: #fdf5d8;
-  --tile-yellow: #8a6100;
-  --tile-violet-bg: #f1e9fd;
-  --tile-violet: #7a3db8;
-  --tile-neutral-bg: #f1f1f1;
-  --tile-neutral: #555555;
-
-  /* Shadows of the app */
-  --shadow-card: 0 4px 16px rgb(0 0 0 / 0.06);
-  --shadow-raised: 0 8px 24px rgb(0 0 0 / 0.12);
-  --shadow-float: 0 40px 80px -32px rgb(0 0 0 / 0.28);
-
-  /* Radii of the app: sm 10, md 16 (controls), lg 20 (cards), xl 28 (panels), pill */
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-pill: 999px;
-
-  /* Spacing of the app (4 px base) */
+  /* Spacing (4 px base) */
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -86,22 +87,23 @@
   --s7: 32px;
   --s8: 40px;
   --s9: 48px;
-  --s10: 64px;
 
-  /* Type: the app's scale for product UI, plus a fluid editorial scale for the site */
-  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-ui: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --text-xs: 12px;
-  --text-sm: 13px;
-  --text-md: 16px;
-  --text-h5: 19px;
-  --text-h3: 24px;
-  --text-h1: 31px;
-  --text-display: 44px;
-  --step-hero: clamp(3rem, 6.4vw + 1rem, 6.75rem);
-  --step-section: clamp(2.4rem, 4vw + 1rem, 4.25rem);
-  --step-lead: clamp(1.08rem, 0.5vw + 0.95rem, 1.25rem);
+  /* Type: Roboto and the M3 scale, plus a fluid display scale for the headlines of the site */
+  --fuente-texto: 'Roboto Variable', Roboto, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-titulo: 600;
+  --peso-negrita: 700;
+  --texto-label-md: 0.75rem;
+  --texto-label-lg: 0.875rem;
+  --texto-body-md: 0.9375rem;
+  --texto-body-lg: 1.0625rem;
+  --texto-title-md: 1.0625rem;
+  --texto-title-lg: 1.375rem;
+  --texto-headline: clamp(1.75rem, 1.6vw + 1.25rem, 2.25rem);
+  --texto-seccion: clamp(2.125rem, 3.2vw + 1.1rem, 3.5625rem);
+  --texto-hero: clamp(2.75rem, 5vw + 1.1rem, 5.25rem);
+  --texto-entrada: clamp(1.08rem, 0.5vw + 0.95rem, 1.25rem);
 
   /*
    * Motion language. One easing family: a strong ease-out (quint) for entrances and hovers, a symmetric in-out for state changes.
@@ -119,95 +121,13 @@
   /* Layout */
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
-  --header-h: 4rem;
+  --header-h: 4.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --bg: #0a0a0a;
-    --surface: #141414;
-    --sunken: #050505;
-    --soft: #222222;
-    --line: #262626;
-    --line-strong: #3a3a3a;
-    --ink: #ededed;
-    --ink-2: #a1a1a1;
-    --muted: #8a8a8a;
-    --primary: #ededed;
-    --primary-hover: #ffffff;
-    --on-primary: #0a0a0a;
-    --header-surface: #171717;
-    --brand-1: #e45c80;
-    --brand-2: #f29a4a;
-    --brand-3: #46b57c;
-    --brand-4: #8c9bf2;
-    --brand-wordmark: #f4ecdf;
-    --on-header: #ededed;
-    --on-header-muted: #8a8a8a;
-    --amber: #f0b34b;
-    --amber-fill: #e9a93a;
-    --amber-soft: rgb(240 179 75 / 0.13);
-    --income: #4cc38a;
-    --income-soft: rgb(76 195 138 / 0.13);
-    --expense: #f2777a;
-    --transfer: #8fb3d1;
-    --tile-green-bg: #12301f;
-    --tile-green: #6fd69a;
-    --tile-blue-bg: #14243f;
-    --tile-blue: #8db4ff;
-    --tile-yellow-bg: #352a0b;
-    --tile-yellow: #f2c94c;
-    --tile-violet-bg: #2a1a40;
-    --tile-violet: #c9a6f5;
-    --tile-neutral-bg: #222222;
-    --tile-neutral: #bdbdbd;
-    --shadow-card: 0 4px 16px rgb(0 0 0 / 0.4);
-    --shadow-raised: 0 8px 24px rgb(0 0 0 / 0.5);
-    --shadow-float: 0 40px 80px -32px rgb(0 0 0 / 0.8);
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --sunken: #050505;
-  --soft: #222222;
-  --line: #262626;
-  --line-strong: #3a3a3a;
-  --ink: #ededed;
-  --ink-2: #a1a1a1;
-  --muted: #8a8a8a;
-  --primary: #ededed;
-  --primary-hover: #ffffff;
-  --on-primary: #0a0a0a;
-  --header-surface: #171717;
-  --brand-1: #e45c80;
-  --brand-2: #f29a4a;
-  --brand-3: #46b57c;
-  --brand-4: #8c9bf2;
-  --brand-wordmark: #f4ecdf;
-  --on-header: #ededed;
-  --on-header-muted: #8a8a8a;
-  --amber: #f0b34b;
-  --amber-fill: #e9a93a;
-  --amber-soft: rgb(240 179 75 / 0.13);
-  --income: #4cc38a;
-  --income-soft: rgb(76 195 138 / 0.13);
-  --expense: #f2777a;
-  --transfer: #8fb3d1;
-  --tile-green-bg: #12301f;
-  --tile-green: #6fd69a;
-  --tile-blue-bg: #14243f;
-  --tile-blue: #8db4ff;
-  --tile-yellow-bg: #352a0b;
-  --tile-yellow: #f2c94c;
-  --tile-violet-bg: #2a1a40;
-  --tile-violet: #c9a6f5;
-  --tile-neutral-bg: #222222;
-  --tile-neutral: #bdbdbd;
-  --shadow-card: 0 4px 16px rgb(0 0 0 / 0.4);
-  --shadow-raised: 0 8px 24px rgb(0 0 0 / 0.5);
-  --shadow-float: 0 40px 80px -32px rgb(0 0 0 / 0.8);
 }

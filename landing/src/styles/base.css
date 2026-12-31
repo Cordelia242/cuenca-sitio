@@ -23,13 +23,12 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  font-weight: 400;
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-body-lg);
+  font-weight: var(--peso-normal);
   line-height: 1.6;
-  font-feature-settings: 'cv11', 'ss01';
   overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -44,40 +43,33 @@ h4 {
   text-wrap: balance;
 }
 
-/* Editorial headlines: the site's own voice. */
+/* Display headlines: the app's Roboto at its emphasized weight. */
 h1,
 h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-weight: var(--peso-negrita);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
 }
 
 h1 {
-  font-size: var(--step-hero);
+  font-size: var(--texto-hero);
 }
 
 h2 {
-  font-size: var(--step-section);
+  font-size: var(--texto-seccion);
 }
 
 h1 em,
 h2 em {
-  color: var(--amber);
-  font-style: italic;
+  color: var(--md-primary);
+  font-style: normal;
 }
 
-/* Product-level headings: the app's grotesk. */
 h3,
 h4 {
-  font-family: var(--font-ui);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
-h3 {
-  font-size: var(--text-h5);
+  font-size: var(--texto-title-md);
+  font-weight: var(--peso-titulo);
+  line-height: 1.35;
 }
 
 p {
@@ -95,14 +87,14 @@ svg {
 }
 
 ::selection {
-  background: var(--amber-soft);
-  color: var(--ink);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 3px solid var(--md-primary);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: var(--forma-sm);
 }
 
 .container {
@@ -111,7 +103,12 @@ svg {
 }
 
 .section {
-  padding-block: clamp(5rem, 11vw, 9rem);
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+/* Tonal band: separates a section by surface tone instead of a rule. */
+.section.tonal {
+  background: var(--md-surface-container-low);
 }
 
 .section-head {
@@ -120,36 +117,34 @@ svg {
   max-width: 52rem;
 }
 
-/* Small uppercase section label with an amber dot, like the app's group headers. */
+/* Section label: the app's uppercase label with the diamond of its envelope groups. */
 .label {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  color: var(--muted);
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  gap: 0.7rem;
+  color: var(--md-on-surface-variant);
+  font-size: var(--texto-label-lg);
+  font-weight: var(--peso-titulo);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .label::before {
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: 50%;
-  background: var(--amber-fill);
+  background: var(--md-primary);
   content: '';
+  transform: rotate(45deg);
 }
 
 .lede {
   max-width: 60ch;
-  color: var(--ink-2);
-  font-size: var(--step-lead);
+  color: var(--md-on-surface-variant);
+  font-size: var(--texto-entrada);
   line-height: 1.55;
 }
 
 .num {
-  font-family: var(--font-ui);
   font-variant-numeric: tabular-nums;
 }
 
@@ -170,11 +165,11 @@ svg {
   top: 0.5rem;
   left: 0.5rem;
   z-index: 100;
-  padding: 0.6rem 1rem;
-  border-radius: var(--radius-sm);
-  background: var(--primary);
-  color: var(--on-primary);
-  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--forma-completa);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-weight: var(--peso-titulo);
   transform: translateY(-200%);
 }
 
@@ -182,128 +177,141 @@ svg {
   transform: none;
 }
 
-/* Buttons: one primary action (ink pill, as in the app) and a quiet secondary. */
+/*
+ * Buttons of the app (`Boton`): 48 px pills without shadow. Filled for the main action, outlined for the quiet one. Hover and press
+ * add a state layer of the label colour; pressing scales to 0.97.
+ */
 .btn {
-  --btn-y: 0px;
+  --fondo: transparent;
+  --tinta: var(--md-primary);
+  --capa: 0%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.65rem 1.3rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.5rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--forma-completa);
+  background: color-mix(in srgb, var(--tinta) var(--capa), var(--fondo));
+  color: var(--tinta);
   font: inherit;
-  font-family: var(--font-ui);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--peso-titulo);
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
-  transform: translateY(var(--btn-y));
   transition:
     background-color var(--dur-2) var(--ease-out),
-    border-color var(--dur-2) var(--ease-out),
-    color var(--dur-2) var(--ease-out),
-    box-shadow var(--dur-3) var(--ease-out),
     transform var(--dur-3) var(--ease-out);
 }
 
+.btn:focus-visible {
+  border-radius: var(--forma-completa);
+}
+
+.btn:hover {
+  --capa: var(--capa-hover);
+}
+
 .btn:active {
-  --btn-y: 1px;
+  --capa: var(--capa-presion);
+  transform: scale(0.97);
   transition-duration: var(--dur-1);
 }
 
-.btn-primary {
-  background: var(--primary);
-  color: var(--on-primary);
-  box-shadow: var(--shadow-card);
+.btn-filled {
+  --fondo: var(--md-primary);
+  --tinta: var(--md-on-primary);
 }
 
-.btn-primary:hover {
-  --btn-y: -2px;
-  background: var(--primary-hover);
-  box-shadow: var(--shadow-raised);
+.btn-tonal {
+  --fondo: var(--md-secondary-container);
+  --tinta: var(--md-on-secondary-container);
 }
 
-.btn-secondary {
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.btn-secondary:hover {
-  --btn-y: -2px;
-  border-color: var(--line-strong);
+.btn-outlined {
+  border-color: var(--md-outline);
 }
 
 /* Trailing arrow that nudges on hover. */
-.btn .arrow {
-  width: 1rem;
-  height: 1rem;
+.arrow {
+  width: 1.1rem;
+  height: 1.1rem;
   transition: transform var(--dur-3) var(--ease-out);
 }
 
-.btn:hover .arrow {
+a:hover > .arrow {
   transform: translateX(3px);
 }
 
-/* Rounded card and row anatomy shared with the app: neutral icon tile + title + subtitle. */
+/* Card of the app. */
 .card {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  border: var(--borde-tarjeta);
+  border-radius: var(--forma-lg-ampliada);
+  background: var(--md-surface-container-lowest);
+  box-shadow: var(--sombra-tarjeta);
 }
 
-.tile {
+/* Segmented list of M3 Expressive: rows 2 px apart, large corners only at both ends. */
+.segmentada {
   display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-sm);
-  background: var(--tile-neutral-bg);
-  color: var(--tile-neutral);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.tile svg {
-  width: 1.25rem;
-  height: 1.25rem;
+.segmentada > * {
+  --extremo: var(--forma-xl);
+  border-radius: var(--forma-xs);
+  background: var(--md-surface-container-lowest);
 }
 
-.tile.green {
-  background: var(--tile-green-bg);
-  color: var(--tile-green);
+.segmentada > :first-child {
+  border-top-left-radius: var(--extremo);
+  border-top-right-radius: var(--extremo);
 }
 
-.tile.blue {
-  background: var(--tile-blue-bg);
-  color: var(--tile-blue);
+.segmentada > :last-child {
+  border-bottom-right-radius: var(--extremo);
+  border-bottom-left-radius: var(--extremo);
 }
 
-.tile.yellow {
-  background: var(--tile-yellow-bg);
-  color: var(--tile-yellow);
+/* Colour of an icon or a budget: neutral or the one of its envelope group. */
+.tono-neutro {
+  --tono-fondo: var(--md-secondary-container);
+  --tono-tinta: var(--md-on-secondary-container);
 }
 
-.tile.violet {
-  background: var(--tile-violet-bg);
-  color: var(--tile-violet);
+.tono-amarillo {
+  --tono-fondo: var(--grupo-amarillo-fondo);
+  --tono-tinta: var(--grupo-amarillo-tinta);
+}
+
+.tono-verde {
+  --tono-fondo: var(--grupo-verde-fondo);
+  --tono-tinta: var(--grupo-verde-tinta);
+}
+
+.tono-azul {
+  --tono-fondo: var(--grupo-azul-fondo);
+  --tono-tinta: var(--grupo-azul-tinta);
+}
+
+.tono-violeta {
+  --tono-fondo: var(--grupo-violeta-fondo);
+  --tono-tinta: var(--grupo-violeta-tinta);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .btn .arrow {
-    transition: background-color var(--dur-2), border-color var(--dur-2), color var(--dur-2);
+  .arrow {
+    transition: background-color var(--dur-2);
   }
 
-  .btn,
-  .btn:hover,
-  .btn:active {
-    --btn-y: 0px;
-  }
-
-  .btn:hover .arrow {
+  .btn:active,
+  a:hover > .arrow {
     transform: none;
   }
 }

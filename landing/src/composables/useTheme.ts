@@ -29,8 +29,8 @@ export function useTheme() {
   function apply(next: Theme) {
     theme.value = next
     document.documentElement.dataset.theme = next
-    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-      meta.setAttribute('content', next === 'dark' ? '#0a0a0a' : '#fafafa')
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+      meta.media = meta.dataset.tema === next ? 'all' : 'not all'
     }
     try {
       localStorage.setItem(STORAGE_KEY, next)
